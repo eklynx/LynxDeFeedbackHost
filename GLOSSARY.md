@@ -30,3 +30,6 @@ A setting that makes a shutdown request go through every step and check, but onl
 
 **Magic key**
 During a Stream Deck shutdown attempt, the key that is currently shown in red and must be tapped next while the shutdown key is held.
+
+**Sleep prevention**
+The app holding the Mac awake and the screen saver off while it runs, when the user has turned it on.

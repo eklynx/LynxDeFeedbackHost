@@ -58,6 +58,7 @@ Details and rules in `docs/cli-settings-spec.md`.
 | Key | Type | Default | Applies | Purpose |
 |---|---|---|---|---|
 | `Host.autoRunOnStartup` | bool | `false` | live | Start the plugin host automatically on launch. |
+| `Host.preventSleep` | bool | `false` | live | Keep the Mac awake and the screen saver off while the app runs. |
 | `Host.newInstancesStartMuted` | bool | `false` | live | New instances start muted. |
 | `Host.newInstancesStartBypassed` | bool | `false` | live | New instances start bypassed. |
 | `Host.parallelRendering` | bool | `false` | live, once stopped | Render instances in parallel. Held back while the host runs. |

@@ -38,6 +38,7 @@ struct HostSettings: Codable, Equatable {
     var parallelRendering = false
 
     var autoRunOnStartup = false
+    var preventSleep = false
 
     var newInstancesStartMuted = false
     var newInstancesStartBypassed = false
@@ -51,10 +52,11 @@ struct HostSettings: Codable, Equatable {
 
 extension HostSettings {
 
-    /// The five settings stored as individual UserDefaults keys (see `HostPreferences`).
+    /// The six settings stored as individual UserDefaults keys (see `HostPreferences`).
     var preferences: HostPreferences {
         get {
             HostPreferences(autoRunOnStartup: autoRunOnStartup,
+                            preventSleep: preventSleep,
                             newInstancesStartMuted: newInstancesStartMuted,
                             newInstancesStartBypassed: newInstancesStartBypassed,
                             parallelRendering: parallelRendering,
@@ -62,6 +64,7 @@ extension HostSettings {
         }
         set {
             autoRunOnStartup = newValue.autoRunOnStartup
+            preventSleep = newValue.preventSleep
             newInstancesStartMuted = newValue.newInstancesStartMuted
             newInstancesStartBypassed = newValue.newInstancesStartBypassed
             parallelRendering = newValue.parallelRendering
@@ -73,7 +76,7 @@ extension HostSettings {
         case pluginIdentity, bufferSize
         case inputDeviceUID, outputDeviceUID, inputDeviceName, outputDeviceName
         case inputSampleRate, outputSampleRate
-        case parallelRendering, autoRunOnStartup, newInstancesStartMuted, newInstancesStartBypassed
+        case parallelRendering, autoRunOnStartup, preventSleep, newInstancesStartMuted, newInstancesStartBypassed
         case selectedInstanceIndex, instances, webServer
     }
 
@@ -110,6 +113,7 @@ extension HostSettings {
         outputSampleRate = try container.decodeIfPresent(Double.self, forKey: .outputSampleRate)
         parallelRendering = try value(.parallelRendering, default: false)
         autoRunOnStartup = try value(.autoRunOnStartup, default: false)
+        preventSleep = try value(.preventSleep, default: false)
         newInstancesStartMuted = try value(.newInstancesStartMuted, default: false)
         newInstancesStartBypassed = try value(.newInstancesStartBypassed, default: false)
         selectedInstanceIndex = try value(.selectedInstanceIndex, default: 0)
@@ -197,6 +201,7 @@ enum PluginStateCoding {
 struct HostPreferences: Equatable {
 
     var autoRunOnStartup = false
+    var preventSleep = false
     var newInstancesStartMuted = false
     var newInstancesStartBypassed = false
     var parallelRendering = false
@@ -204,12 +209,13 @@ struct HostPreferences: Equatable {
 
     enum Key {
         static let autoRunOnStartup = "Host.autoRunOnStartup"
+        static let preventSleep = "Host.preventSleep"
         static let newInstancesStartMuted = "Host.newInstancesStartMuted"
         static let newInstancesStartBypassed = "Host.newInstancesStartBypassed"
         static let parallelRendering = "Host.parallelRendering"
         static let bufferSize = "Host.bufferSize"
 
-        static let all = [autoRunOnStartup, newInstancesStartMuted, newInstancesStartBypassed,
+        static let all = [autoRunOnStartup, preventSleep, newInstancesStartMuted, newInstancesStartBypassed,
                           parallelRendering, bufferSize]
     }
 
@@ -217,6 +223,7 @@ struct HostPreferences: Equatable {
     static func read(from defaults: UserDefaults, fallback: HostPreferences) -> HostPreferences {
         var result = fallback
         if let value = bool(Key.autoRunOnStartup, in: defaults) { result.autoRunOnStartup = value }
+        if let value = bool(Key.preventSleep, in: defaults) { result.preventSleep = value }
         if let value = bool(Key.newInstancesStartMuted, in: defaults) { result.newInstancesStartMuted = value }
         if let value = bool(Key.newInstancesStartBypassed, in: defaults) { result.newInstancesStartBypassed = value }
         if let value = bool(Key.parallelRendering, in: defaults) { result.parallelRendering = value }
@@ -233,6 +240,7 @@ struct HostPreferences: Equatable {
             if old == nil || old != value { defaults.set(value, forKey: key) }
         }
         put(autoRunOnStartup, previous?.autoRunOnStartup, Key.autoRunOnStartup)
+        put(preventSleep, previous?.preventSleep, Key.preventSleep)
         put(newInstancesStartMuted, previous?.newInstancesStartMuted, Key.newInstancesStartMuted)
         put(newInstancesStartBypassed, previous?.newInstancesStartBypassed, Key.newInstancesStartBypassed)
         put(parallelRendering, previous?.parallelRendering, Key.parallelRendering)

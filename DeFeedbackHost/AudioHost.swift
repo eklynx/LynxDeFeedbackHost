@@ -135,6 +135,9 @@ final class AudioHost {
         didSet { settingsChanged() }
     }
 
+    var preventSleep = false { didSet { sleepPrevention.setActive(preventSleep); settingsChanged() } }  // docs/power-spec.md
+    @ObservationIgnored var sleepPrevention: SleepPreventing = InertSleepPrevention()  // Power/SleepPrevention.swift
+
     var newInstancesMuted = false {
         didSet { settingsChanged() }
     }
@@ -280,6 +283,7 @@ final class AudioHost {
         parallelRendering = settings.parallelRendering
 
         autoRunOnStartup = settings.autoRunOnStartup
+        preventSleep = settings.preventSleep
         newInstancesMuted = settings.newInstancesStartMuted
         newInstancesBypassed = settings.newInstancesStartBypassed
 

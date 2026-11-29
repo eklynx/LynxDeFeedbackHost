@@ -20,7 +20,8 @@ struct DebugSettingsDocTests {
         let doc = try String(contentsOf: root.appending(path: "docs/debug-settings.md"), encoding: .utf8)
 
         var keys: [String] = [
-            HostPreferences.Key.autoRunOnStartup, HostPreferences.Key.newInstancesStartMuted,
+            HostPreferences.Key.autoRunOnStartup, HostPreferences.Key.preventSleep,
+            HostPreferences.Key.newInstancesStartMuted,
             HostPreferences.Key.newInstancesStartBypassed, HostPreferences.Key.parallelRendering,
             HostPreferences.Key.bufferSize,
             LifecycleTuning.Key.heartbeatInterval, LifecycleTuning.Key.staleAfter,
