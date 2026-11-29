@@ -641,3 +641,11 @@ Built in parallel against the Phase 0 contract (#31 system, #30 API, #32 web pag
 - **Shallow clones:** the loud failure now needs no nightly tag and no tags at all; with any tag present but no nightly, the first nightly builds.
 - **Same-commit tags:** nightly tags are `nightly-X.Y.Z-<stamp>.<hash>`, so a nightly on a release commit doesn't clash with the release tag.
 - **Not verified:** the scheduled run itself; the next 03:00 UTC run after a release is its test.
+
+## Automation diagnostics log (#62 follow-up)
+
+- **Why:** on a second Mac priming logged `state denied` and the app warned "Automation denied", yet the Stream Deck shutdown really shut the Mac down. The real shutdown is in-process `NSAppleScript` (same permission), so our check and the real send disagree.
+- **Hypothesis (unconfirmed):** the check asks with wildcard class and ID, which can answer "denied" where the specific shutdown event is allowed.
+- **What was added:** `AutomationAuthorizing.diagnostics()`; priming logs, after its ask, macOS's answer (`OSStatus`) for `****/****` (today's query), `aevt/shut`, `aevt/rsdn`, `aevt/quit` (control) and `****/shut`, plus macOS version and app path. It never prompts (`askUser: false`).
+- **Reading it:** `log show --last 5m --predicate 'eventMessage CONTAINS "Automation diagnostics"'`. If `****/****` is -1743 but `aevt/shut` is 0, the check should query the exact event (new issue and spec rule). If every line is -1743, the denial is real (e.g. a profile) and the shutdown works another way.
+- **Not verified:** the answers on the Mac that shows the problem.
