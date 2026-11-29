@@ -2,7 +2,7 @@
 //  UpdateTests.swift
 //  DeFeedbackHostTests
 //
-//  Covers docs/updates-spec.md rules U1–U12, U14–U16, U18–U22 (U13 lives in OpenAPIConformanceTests,
+//  Covers docs/updates-spec.md rules U1–U12, U14–U16, U18–U22, U25–U28 (U13 lives in OpenAPIConformanceTests,
 //  U23–U24 in UpdateScriptTests).
 //
 //  - Tests initially created with AI with human edits, but all reviewed by human
@@ -19,6 +19,7 @@ private final class FakeEngine: UpdateEngine {
     var presentCount = 0
     var probeChannels: [UpdateChannel] = []
     var presentChannels: [UpdateChannel] = []
+    var reinstallChannels: [UpdateChannel] = []
     var results: [ProbeResult] = []
     var fallback: ProbeResult = .upToDate
 
@@ -31,6 +32,10 @@ private final class FakeEngine: UpdateEngine {
     func presentUpdate(channel: UpdateChannel) {
         presentCount += 1
         presentChannels.append(channel)
+    }
+
+    func presentReinstall(channel: UpdateChannel) {
+        reinstallChannels.append(channel)
     }
 }
 
@@ -343,6 +348,57 @@ struct UpdateTests {
             #expect(engine.probeCount == 0)
             #expect(defaults.string(forKey: UpdatePreferences.Key.channel) == "nightly")
         }
+    }
+
+    // MARK: - Reinstall Latest (U25–U28, issue #71)
+
+    @Test("U25: reinstall hands off to the engine with the stored channel, not as an ordinary update")
+    func reinstallUsesChosenChannel() async {
+        await withService(enabled: true) { service, engine, _, _ in
+            service.channel = .prerelease
+            service.reinstallLatest()
+            #expect(engine.reinstallChannels == [.prerelease])
+            #expect(engine.presentCount == 0)
+        }
+    }
+
+    @Test("U26: reinstall works with checking off, and neither probes nor changes the status")
+    func reinstallWithCheckingOff() async {
+        await withService { service, engine, _, _ in
+            service.start()
+            let before = service.status
+            service.reinstallLatest()
+            for _ in 0..<20 { await Task.yield() }
+            #expect(engine.reinstallChannels == [.release])
+            #expect(engine.probeCount == 0)
+            #expect(service.status == before)
+        }
+    }
+
+    @Test("U27: the installed version counts as older only while forcing; every other pair keeps the standard order")
+    func forcedComparison() {
+        func standard(_ a: String, _ b: String) -> ComparisonResult {
+            (Int(a) ?? 0) < (Int(b) ?? 0) ? .orderedAscending : (a == b ? .orderedSame : .orderedDescending)
+        }
+        func compare(_ a: String, _ b: String, forcing: Bool) -> ComparisonResult {
+            ReinstallPolicy.compare(a, to: b, host: "200", forcing: forcing, standard: standard)
+        }
+        #expect(compare("200", "100", forcing: false) == .orderedDescending)    // not forcing: the beta is older
+        #expect(compare("200", "100", forcing: true) == .orderedAscending)      // forcing: it is offered
+        #expect(compare("200", "200", forcing: true) == .orderedAscending)      // the same build is offered again
+        #expect(compare("100", "200", forcing: true) == .orderedAscending)      // other pairs: standard
+        #expect(compare("300", "200", forcing: true) == .orderedDescending)
+    }
+
+    @Test("U28: the newest date wins; undated items lose to dated ones; ties and no dates keep feed order")
+    func newestIndexRules() {
+        let early = Date(timeIntervalSince1970: 1_000)
+        let late = Date(timeIntervalSince1970: 2_000)
+        #expect(ReinstallPolicy.newestIndex(of: []) == nil)
+        #expect(ReinstallPolicy.newestIndex(of: [early, late, early]) == 1)
+        #expect(ReinstallPolicy.newestIndex(of: [nil, early, nil]) == 1)
+        #expect(ReinstallPolicy.newestIndex(of: [late, late]) == 0)
+        #expect(ReinstallPolicy.newestIndex(of: [nil, nil]) == 0)
     }
 
     @Test("U22: release notes link to the found release, else the releases page")

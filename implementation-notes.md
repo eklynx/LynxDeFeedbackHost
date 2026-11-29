@@ -626,6 +626,15 @@ Built in parallel against the Phase 0 contract (#31 system, #30 API, #32 web pag
 - **Pruned nightlies:** the start tag is the newest nightly that still exists, so pruning older ones doesn't matter (the newest is always kept).
 - **Not verified:** the real generate-notes API call and `gh release list` ran nowhere; the next nightly or pre-release is their test. The page's "Full Changelog" link should name the previous build of the same kind.
 
+## Reinstall Latest on this channel (#71)
+
+- **Why it was needed:** Sparkle compares build numbers, which are build timestamps, so a nightly installed after the latest pre-release makes the pre-release look older and switching channel says "up to date".
+- **Two hooks, not one:** in Sparkle 2.10.1's `SUAppcastDriver.m`, `bestValidUpdate(in:for:)` picks the item, but the result still has to pass `isItemNewer` (comparator: host vs item). So the engine also supplies a `versionComparator(for:)` that, during a reinstall only, treats the installed version as older than anything.
+- **Decisions you made:** works with checking off; the same build is offered again when already newest; "newest" is by publish date across everything the channel allows.
+- **Flag scope:** `forceReinstall` is set only by `presentReinstall` and cleared by every probe, ordinary check, no-Sparkle fallback and finished cycle, so a background probe can't report a forced update.
+- **Pure rules** live in `ReinstallPolicy.swift` (no Sparkle import) so they are unit-tested; the Sparkle file only adapts them.
+- **Not verified:** the real Sparkle flow against the live feed (needs a manual run; steps are on #71).
+
 ## Nightly no longer skips after a release or pre-release (#3)
 
 - **Change:** `should-build-nightly.sh` skips only when `main` is at the newest nightly tag. A release or pre-release at `main` no longer counts; the nightly is a different build on its own channel, and its changelog now starts at the previous nightly (V20).

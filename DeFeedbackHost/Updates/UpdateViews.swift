@@ -63,6 +63,14 @@ struct UpdateSettingsSection: View {
                     }
                     .font(.callout)
                 }
+
+                HStack {
+                    Text("Install the newest \(updates.channel.label.lowercased()) build, even if it is older than this one.")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Reinstall Latest") { updates.reinstallLatest() }
+                }
+                .font(.callout)
             } header: {
                 Text("Updates")
             } footer: {

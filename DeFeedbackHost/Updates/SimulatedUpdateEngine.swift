@@ -40,5 +40,9 @@ final class SimulatedUpdateEngine: UpdateEngine {
     func presentUpdate(channel: UpdateChannel) {
         NSWorkspace.shared.open(UpdateLinks.releasesPage)
     }
+
+    func presentReinstall(channel: UpdateChannel) {
+        NSWorkspace.shared.open(UpdateLinks.releasesPage)
+    }
 }
 #endif

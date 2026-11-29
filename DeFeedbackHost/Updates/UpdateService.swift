@@ -101,6 +101,12 @@ final class UpdateService: UpdateStatusSource, WarningSource {
         engine.presentUpdate(channel: preferences.channel)
     }
 
+    /// "Reinstall Latest": offers the newest build on the chosen channel even if it is older than the
+    /// installed one (contract item 14). Works with checking off; touches no status.
+    func reinstallLatest() {
+        engine.presentReinstall(channel: preferences.channel)
+    }
+
     // MARK: - Scheduling
 
     private func reschedule(probeNow: Bool) {
