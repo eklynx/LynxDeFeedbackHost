@@ -21,6 +21,9 @@
 //  - Edge cases: a denied or undetermined answer is not an error here; the Automation warning from
 //    `AutomationPermission` already reports it. macOS asks only once, so a user who denied it earlier gets
 //    no prompt. The ask blocks the main thread while the prompt is up, as the real shutdown does.
+//  - Diagnostics (SH28): after asking, it logs how macOS answers for the specific shutdown events too
+//    (`Automation diagnostics: ...`), to compare with the wildcard answer. Informational only; it
+//    changes no behaviour and never prompts.
 //  - Callers: the app at launch (AppDelegate) and the Shutdown settings section whenever shutdown is turned
 //    on or test mode is turned off. Call `permissions.refresh()` afterwards to re-read the state.
 //
@@ -48,6 +51,9 @@ final class AutomationPriming {
         await authorizer.ensureTargetRunning()
         let state = authorizer.state(askUser: true)
         Logger.host_application.notice("Automation priming: asked for the permission, state \(String(describing: state), privacy: .public)")
+        for line in authorizer.diagnostics() {
+            Logger.host_application.notice("Automation diagnostics: \(line, privacy: .public)")
+        }
         return true
     }
 }

@@ -72,6 +72,7 @@ macOS lists an app under Privacy › Automation only after it has sent an Apple 
 | SH25 | While shutdown is enabled and test mode is off, the app starts System Events if needed and then asks macOS for the Automation permission (`AEDeterminePermissionToAutomateTarget`, `askUser: true`) at launch, when shutdown is turned on and when test mode is turned off, so the prompt appears and the app is listed ahead of time. An AppleScript `get name` was tried first and did not work (it never reached System Events). | `primesWhenShutdownIsPossible` |
 | SH26 | Nothing is asked while shutdown is disabled or test mode is on (same condition as SH5). | `doesNotPrimeWhenNotNeeded` |
 | SH27 | A denied or undetermined answer is not an error; the Automation warning (SH5) reports it. | `denialIsNotAnError` |
+| SH28 | After asking, priming logs `Automation diagnostics:` lines with macOS's answer for the wildcard query and for the specific shutdown events, plus the macOS version and app path. Informational: it never prompts and changes no behaviour (issue #62 follow-up). | `primesWhenShutdownIsPossible` (order), `denialIsNotAnError` |
 
 ## Manual checklist (real shutdown, not automatable)
 

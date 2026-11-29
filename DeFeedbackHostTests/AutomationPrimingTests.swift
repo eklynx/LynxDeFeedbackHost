@@ -2,7 +2,7 @@
 //  AutomationPrimingTests.swift
 //  DeFeedbackHostTests
 //
-//  Covers docs/shutdown-spec.md rules SH25 to SH27 (#62). A fake authorizer and an isolated UserDefaults
+//  Covers docs/shutdown-spec.md rules SH25 to SH28 (#62). A fake authorizer and an isolated UserDefaults
 //  suite, so no test asks macOS for the real permission.
 //
 //  - Tests initially created with AI with human edits, but all reviewed by human
@@ -28,6 +28,10 @@ private final class RecordingAuthorizer: AutomationAuthorizing {
         ensureRunningCount += 1
         orderedCalls.append("ensureRunning")
     }
+    func diagnostics() -> [String] {
+        orderedCalls.append("diagnostics")
+        return ["fake"]
+    }
 }
 
 @MainActor
@@ -48,7 +52,7 @@ struct AutomationPrimingTests {
         let priming = AutomationPriming(settings: makeSettings(enabled: true, testMode: false), authorizer: authorizer)
 
         #expect(await priming.primeIfNeeded() == true)
-        #expect(authorizer.orderedCalls == ["ensureRunning", "state"])
+        #expect(authorizer.orderedCalls == ["ensureRunning", "state", "diagnostics"])
         #expect(authorizer.askUserCalls == [true])
     }
 
@@ -72,6 +76,7 @@ struct AutomationPrimingTests {
 
             #expect(await priming.primeIfNeeded() == true, "answer \(answer)")
             #expect(authorizer.askUserCalls.count == 1)
+            #expect(authorizer.orderedCalls.last == "diagnostics", "SH28: diagnostics run after the ask, whatever the answer")
         }
     }
 }
