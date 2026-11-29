@@ -2,7 +2,7 @@
 
 Source of truth in code: `DeFeedbackHost/Updates/UpdateChecking.swift` (contract), implemented by
 `UpdateService`, `UpdateScheduler`, `UpdatePreferences` and `SparkleUpdateEngine`.
-Tests: `DeFeedbackHostTests/UpdateTests.swift` (rules U1–U24). Origin: GitHub issue #7.
+Tests: `DeFeedbackHostTests/UpdateTests.swift` (rules U1–U28). Origin: GitHub issue #7.
 
 ## Model
 
@@ -39,6 +39,10 @@ GitHub Release assets.
 | U22 | "Release notes" links to the found release's own page, falling back to the releases page; `/api/update` reports both. | `releaseNotesLinkFallsBack`, `webPayloadReflectsStatus` |
 | U23 | `CFBundleVersion` is `$BUILD_NUMBER` or the UTC build time (`yyyyMMddHHmmss`), so it rises across channels and workflows; non-digits are rejected. | `buildNumberIsTimestamp`, `buildNumberOverride` |
 | U24 | `publish-update.sh --channel` tags non-release items with `<sparkle:channel>`, adds `<link>` to the item's release page, rejects unknown channels, and replaces a republished build. | `publishTagsChannels`, `publishDedupAndValidation` |
+| U25 | "Reinstall Latest" hands off to the engine's `presentReinstall` with the stored channel (not `presentUpdate`); Sparkle offers the newest item the channel allows even when its build number is not higher than the installed one. | `reinstallUsesChosenChannel` |
+| U26 | Reinstall works with background checking off and makes no probe and no status change. | `reinstallWithCheckingOff` |
+| U27 | While reinstalling, the installed version compares as older than any item; otherwise, and for every other pair, Sparkle's standard ordering applies. The force never reaches a probe or an ordinary check. | `forcedComparison` |
+| U28 | The item to offer is the newest by publish date among those the channel allows; undated items lose to dated ones; ties and no dates keep feed order. | `newestIndexRules` |
 
 Debug-only simulation and every other `defaults` key: `docs/debug-settings.md`.
 

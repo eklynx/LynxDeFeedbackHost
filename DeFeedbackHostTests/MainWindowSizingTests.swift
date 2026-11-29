@@ -19,6 +19,7 @@ private final class AvailableEngine: UpdateEngine {
         onResult(.updateAvailable(version: "9.9.9", link: nil))
     }
     func presentUpdate(channel: UpdateChannel) {}
+    func presentReinstall(channel: UpdateChannel) {}
 }
 
 @MainActor

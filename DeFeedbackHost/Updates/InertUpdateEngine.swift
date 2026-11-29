@@ -15,4 +15,6 @@ final class InertUpdateEngine: UpdateEngine {
     }
 
     func presentUpdate(channel: UpdateChannel) {}
+
+    func presentReinstall(channel: UpdateChannel) {}
 }

@@ -22,6 +22,9 @@ final class SparkleUpdateEngine: NSObject, UpdateEngine {
     private var foundLink: URL?
     /// Read by `allowedChannels(for:)`; set at the start of every probe or user-facing check.
     private var channel: UpdateChannel = .default
+    /// True only during a "Reinstall Latest" session (ReinstallPolicy.swift). Set by `presentReinstall`,
+    /// cleared by every other entry point and when a cycle finishes, so a probe never sees it.
+    private var forceReinstall = false
     private let willRelaunch: @MainActor () -> Void
 
     /// - Parameter willRelaunch: called just before Sparkle quits to install and relaunch, so the
@@ -57,6 +60,7 @@ final class SparkleUpdateEngine: NSObject, UpdateEngine {
 
     func probe(channel: UpdateChannel, onResult: @escaping @MainActor (ProbeResult) -> Void) {
         self.channel = channel
+        forceReinstall = false
         prepare()
         if let configurationError {
             onResult(.failed(configurationError))
@@ -79,10 +83,20 @@ final class SparkleUpdateEngine: NSObject, UpdateEngine {
     }
 
     func presentUpdate(channel: UpdateChannel) {
+        present(channel: channel, forcing: false)
+    }
+
+    func presentReinstall(channel: UpdateChannel) {
+        present(channel: channel, forcing: true)
+    }
+
+    private func present(channel: UpdateChannel, forcing: Bool) {
         self.channel = channel
+        forceReinstall = forcing
         prepare()
         guard let controller else {
             // No Sparkle: the best we can do is send the user to the releases page.
+            forceReinstall = false
             NSWorkspace.shared.open(UpdateLinks.releasesPage)
             return
         }
@@ -99,6 +113,20 @@ final class SparkleUpdateEngine: NSObject, UpdateEngine {
 // MARK: - SPUUpdaterDelegate
 
 extension SparkleUpdateEngine: SPUUpdaterDelegate {
+
+    /// A reinstall picks the newest item the channel allows; otherwise Sparkle's own choice (nil).
+    nonisolated func bestValidUpdate(in appcast: SUAppcast, for updater: SPUUpdater) -> SUAppcastItem? {
+        guard MainActor.assumeIsolated({ self.forceReinstall }) else { return nil }
+        let items = appcast.items
+        return ReinstallPolicy.newestIndex(of: items.map(\.date)).map { items[$0] }
+    }
+
+    /// Standard ordering, except during a reinstall, where the installed version counts as older than
+    /// any item so the item picked above is accepted as an update (ReinstallPolicy.compare).
+    nonisolated func versionComparator(for updater: SPUUpdater) -> (any SUVersionComparison)? {
+        ReinstallComparator(host: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
+                            forcing: { MainActor.assumeIsolated { self.forceReinstall } })
+    }
 
     nonisolated func updater(_ updater: SPUUpdater, didFindValidUpdate item: SUAppcastItem) {
         let version = item.displayVersionString
@@ -119,6 +147,7 @@ extension SparkleUpdateEngine: SPUUpdaterDelegate {
     nonisolated func updater(_ updater: SPUUpdater,
                              didFinishUpdateCycleFor updateCheck: SPUUpdateCheck,
                              error: (any Error)?) {
+        MainActor.assumeIsolated { self.forceReinstall = false }
         // Only silent probes report here with `.updateInformation`; user-initiated sessions are
         // Sparkle's to present and need no result from us.
         guard updateCheck == .updateInformation else { return }
@@ -140,5 +169,22 @@ extension SparkleUpdateEngine: SPUUpdaterDelegate {
     nonisolated func updaterWillRelaunchApplication(_ updater: SPUUpdater) {
         // Synchronous on purpose: the app is about to quit, a Task might never run.
         MainActor.assumeIsolated { self.willRelaunch() }
+    }
+}
+
+/// Adapts `ReinstallPolicy.compare` to Sparkle's comparison protocol.
+private final class ReinstallComparator: NSObject, SUVersionComparison {
+    private let host: String
+    private let forcing: () -> Bool
+
+    init(host: String, forcing: @escaping () -> Bool) {
+        self.host = host
+        self.forcing = forcing
+    }
+
+    func compareVersion(_ versionA: String, toVersion versionB: String) -> ComparisonResult {
+        ReinstallPolicy.compare(versionA, to: versionB, host: host, forcing: forcing()) {
+            SUStandardVersionComparator.default.compareVersion($0, toVersion: $1)
+        }
     }
 }

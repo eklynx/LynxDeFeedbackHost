@@ -177,6 +177,7 @@ struct PermissionTests {
                 onResult(.updateAvailable(version: "4.0", link: URL(string: "https://example.com/releases/tag/v4.0")))
             }
             func presentUpdate(channel: UpdateChannel) {}
+            func presentReinstall(channel: UpdateChannel) {}
         }
         let name = "DeFeedbackHostTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!

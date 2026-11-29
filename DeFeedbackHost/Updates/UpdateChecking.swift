@@ -54,6 +54,18 @@
 //   13. A found update carries the link to its own release page (`UpdateStatus.releaseNotesURL`),
 //                                          falling back to `UpdateStatus.releasesPage`.
 //
+//  Reinstall (issue #71)
+//   14. `reinstallLatest()` ("Reinstall Latest")  -> works whether or not the setting is on. Sparkle's
+//                                          own flow offers the newest feed item the channel allows,
+//                                          even if its build number is not higher than the installed
+//                                          one (build numbers are timestamps, so a pre-release can look
+//                                          older than a nightly). The same build is offered again when
+//                                          it is already newest. No probe, no status change, nothing
+//                                          installs until the user presses Install. An empty channel or
+//                                          an unreachable feed gives Sparkle's own alert. The "force"
+//                                          never reaches a background probe or an ordinary check.
+//                                          Rules: ReinstallPolicy.swift.
+//
 //  The web interface is READ-ONLY for updates: it can see `UpdateStatus`, never trigger an install.
 //
 import Foundation
@@ -168,6 +180,10 @@ protocol UpdateEngine: AnyObject {
 
     /// Starts Sparkle's standard user-initiated flow (may download/install after the user agrees).
     func presentUpdate(channel: UpdateChannel)
+
+    /// Like `presentUpdate`, but offers the newest item on `channel` even when it is not newer than the
+    /// installed build (contract item 14). Only a user action calls it.
+    func presentReinstall(channel: UpdateChannel)
 }
 
 /// What the web layer needs. Kept tiny so `Web/` does not depend on the rest of `Updates/`.
