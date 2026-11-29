@@ -2,7 +2,7 @@
 //  DmgScriptTests.swift
 //  DeFeedbackHostTests
 //
-//  Covers docs/release-spec.md rules R9–R10 (disk image creation). The release once died in
+//  Covers docs/release-spec.md rules R9–R10 (disk image creation) and R12 (signing entitlements). The release once died in
 //  `hdiutil create` with only "No such file or directory"; these check that the packaging step
 //  produces a real image, explains itself when the first tool fails, and falls back to the second.
 //
@@ -188,5 +188,56 @@ struct DmgScriptTests {
         #expect(allowed.status == 0, "\(allowed.output)")
         #expect(allowed.output.contains("UNSIGNED"))
         #expect(FileManager.default.fileExists(atPath: dir.appending(path: "project/build/Fake-9.9.9.dmg").path))
+    }
+
+    // MARK: write-entitlements.sh (R12)
+
+    private func entitlements(xcent: String?) throws -> [String: Any] {
+        let dir = try scratch()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        var input = ""
+        if let xcent {
+            let url = dir.appending(path: "App.xcent")
+            try xcent.write(to: url, atomically: true, encoding: .utf8)
+            input = url.path
+        }
+        let output = dir.appending(path: "out.plist")
+        let result = try run([repoRoot.appending(path: "scripts/write-entitlements.sh").path, input, output.path])
+        #expect(result.status == 0, "\(result.output)")
+        let data = try Data(contentsOf: output)
+        return try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+    }
+
+    @Test("R12: with no Xcode entitlements (CI) the app still gets Apple Events and audio input")
+    func entitlementsWithoutXcent() throws {
+        let result = try entitlements(xcent: nil)
+        #expect(result["com.apple.security.automation.apple-events"] as? Bool == true)
+        #expect(result["com.apple.security.device.audio-input"] as? Bool == true)
+        #expect(result.count == 2)
+    }
+
+    @Test("R12: Xcode's entitlements are kept minus get-task-allow, and the required ones are still made sure of")
+    func entitlementsFromXcent() throws {
+        let xcent = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <plist version="1.0"><dict>
+            <key>com.apple.security.get-task-allow</key><true/>
+            <key>com.apple.security.network.server</key><true/>
+            </dict></plist>
+            """
+        let result = try entitlements(xcent: xcent)
+        #expect(result["com.apple.security.get-task-allow"] == nil)
+        #expect(result["com.apple.security.network.server"] as? Bool == true)
+        #expect(result["com.apple.security.automation.apple-events"] as? Bool == true)
+        #expect(result["com.apple.security.device.audio-input"] as? Bool == true)
+    }
+
+    @Test("R12: create-dmg.sh signs with the entitlements from write-entitlements.sh")
+    func createDmgUsesWriteEntitlements() throws {
+        let script = try String(contentsOf: repoRoot.appending(path: "scripts/create-dmg.sh"), encoding: .utf8)
+        #expect(script.contains("scripts/write-entitlements.sh"))
+        #expect(script.contains("--entitlements \"${ENTITLEMENTS}\""))
+        let verify = try String(contentsOf: repoRoot.appending(path: "scripts/ci/verify-release.sh"), encoding: .utf8)
+        #expect(verify.contains("com.apple.security.automation.apple-events"), "the release check must name the entitlement")
     }
 }

@@ -6,7 +6,7 @@
 # Verifies: the DMG is notarized and stapled, Gatekeeper accepts it, and the app inside carries the
 # expected CFBundleShortVersionString and CFBundleVersion (a wrong number would break update order), and the
 # packed Stream Deck plugin carries the expected manifest version (otherwise the app can't tell an installed
-# plugin is older; issue #64).
+# plugin is older; issue #64), and the signed app carries the Apple Events and audio-input entitlements.
 set -eu
 
 USAGE="usage: verify-release.sh <dmg> <version> <build> <plugin version>"
@@ -41,5 +41,16 @@ GOT_PLUGIN="$(unzip -p "${PLUGIN_ZIP}" 'com.eklynx.sound.defeedback.sdPlugin/man
     | plutil -extract Version raw -o - -)"
 [ "${GOT_PLUGIN}" = "${PLUGIN_VERSION}" ] || { echo "error: plugin version ${GOT_PLUGIN}, expected ${PLUGIN_VERSION}" >&2; exit 1; }
 codesign --verify --deep --strict --verbose=2 "${APP}"
+
+# The signed app must carry the entitlements it can't work without. CI builds unsigned and the DMG step signs, so a
+# missing one is easy to ship unnoticed: without Apple Events macOS never asks for the Automation permission.
+ENTITLEMENTS_FILE="$(mktemp "${TMPDIR:-/tmp}/verify-entitlements.XXXXXX")"
+trap 'rm -f "${ENTITLEMENTS_FILE}"; cleanup' EXIT
+codesign -d --entitlements - --xml "${APP}" > "${ENTITLEMENTS_FILE}" 2>/dev/null || true
+for key in com.apple.security.automation.apple-events com.apple.security.device.audio-input; do
+    # PlistBuddy, not plutil: plutil reads the dots in these key names as nested keys.
+    GOT="$(/usr/libexec/PlistBuddy -c "Print :${key}" "${ENTITLEMENTS_FILE}" 2>/dev/null || true)"
+    [ "${GOT}" = "true" ] || { echo "error: the signed app lacks the ${key} entitlement" >&2; exit 1; }
+done
 
 echo "Verified ${DMG}: version ${GOT_VERSION}, build ${GOT_BUILD}, plugin ${GOT_PLUGIN}."
