@@ -3,7 +3,7 @@
 Source of truth in code: `.github/workflows/release.yml` (the manual trigger) and the shared
 `.github/workflows/build-and-publish.yml` (the steps, also used by the nightly: `docs/nightly-spec.md`), `scripts/create-dmg.sh`,
 `scripts/notarytool-submit.sh`, `scripts/ci/import-signing-cert.sh`, `scripts/ci/verify-release.sh`,
-`scripts/publish-update.sh`. Tests: `DeFeedbackHostTests/ReleaseScriptTests.swift`. Origin: issue #3
+`scripts/publish-update.sh`. Tests: `DeFeedbackHostTests/ReleaseScriptTests.swift` (R12: `DmgScriptTests.swift`). Origin: issue #3
 (delivered in several PRs). Setup and how to run: `docs/release.md`. Version numbers: `docs/versioning-spec.md`.
 
 ## Model
@@ -37,6 +37,7 @@ removed from the runner at the end of the job even when a step fails.
 | R9 | The DMG is packed by `scripts/make-dmg.sh` (used by both DMG phases): a real, verifiable image; a missing source or both tools failing is a clear error. `create-dmg.sh` refuses to run without a Developer ID identity unless `ALLOW_UNSIGNED_DMG=YES`, which makes an unsigned, un-notarized image for CI only. | `makesARealImage`, `missingSourceFails`, `bothToolsFail`, `unsignedOnlyWhenAllowed` |
 | R10 | A failing `hdiutil create` is retried up to 3 times, then explained (staged folder, dangling symlinks, sizes, free space, path lengths) and retried with `diskutil image create from`; a flaky run never fails a release by itself. | `retriesAFlakyHdiutil`, `fallsBackToDiskutil` |
 | R11 | Every pull request archives the app the way a release does and packs an unsigned DMG (the `dmg-smoke` job, part of `ci-ok`), so packaging problems appear before a release. | CI job `Archive and package a DMG` |
+| R12 | The signed app carries the entitlements it can't work without: Apple Events (the shutdown command; under the hardened runtime macOS silently refuses Automation and never prompts without it) and audio input. `scripts/write-entitlements.sh` supplies them to `create-dmg.sh`, from Xcode's `.xcent` when it wrote one, else on their own (CI builds unsigned, so it writes none); `scripts/ci/verify-release.sh` fails the release before publishing if the signed app lacks either. | `entitlementsWithoutXcent`, `entitlementsFromXcent`, `createDmgUsesWriteEntitlements` |
 
 ## Manual checklist (needs the real secrets)
 

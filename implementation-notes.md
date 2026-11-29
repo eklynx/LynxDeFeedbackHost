@@ -649,3 +649,11 @@ Built in parallel against the Phase 0 contract (#31 system, #30 API, #32 web pag
 - **What was added:** `AutomationAuthorizing.diagnostics()`; priming logs, after its ask, macOS's answer (`OSStatus`) for `****/****` (today's query), `aevt/shut`, `aevt/rsdn`, `aevt/quit` (control) and `****/shut`, plus macOS version and app path. It never prompts (`askUser: false`).
 - **Reading it:** `log show --last 5m --predicate 'eventMessage CONTAINS "Automation diagnostics"'`. If `****/****` is -1743 but `aevt/shut` is 0, the check should query the exact event (new issue and spec rule). If every line is -1743, the denial is real (e.g. a profile) and the shutdown works another way.
 - **Not verified:** the answers on the Mac that shows the problem.
+
+## The signed app had no Apple Events entitlement (#62 follow-up)
+
+- **Symptom:** on a second Mac priming's ask returned "denied" with no prompt, the app never appeared under Automation, and later non-prompting queries said "not asked yet". The per-event diagnostics (#73) all agreed, which ruled out a wildcard quirk.
+- **Cause:** the notarized nightly was signed with only `com.apple.security.device.audio-input`. CI archives with `CODE_SIGNING_ALLOWED=NO`, so Xcode wrote no `.xcent`, and `create-dmg.sh`'s fallback (audio input only) was what `codesign --entitlements` used. A local Xcode build has Apple Events (the project sets `AUTOMATION_APPLE_EVENTS = YES`), which is why #62 passed on the author's Mac. Every CI nightly, pre-release and release was affected.
+- **Fix:** `scripts/write-entitlements.sh` (new, so it can be tested; the old inline code deleted its plist before anything could look at it) always adds Apple Events and audio input, on top of Xcode's `.xcent` when there is one. `verify-release.sh` now fails the build if the signed app lacks either. It reads them with PlistBuddy because `plutil -extract` treats the dots in the key names as nested keys.
+- **Unexplained:** the real shutdown worked on the affected Mac without the entitlement. Not needed for the fix; the diagnostics log from #73 stays to help if it matters.
+- **Not verified:** the entitlement in a real CI-signed build and the prompt on the second Mac; the next nightly after merge is the test (hosted runner).

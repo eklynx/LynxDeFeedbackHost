@@ -47,15 +47,10 @@ rm -rf "${STAGING_DIR}"
 mkdir -p "${STAGING_DIR}" "${DMG_DIR}"
 ditto "${APP_PATH}" "${STAGED_APP}"
 
-# Reuse the entitlements Xcode derived from the build settings (e.g. audio input),
-# minus get-task-allow, which notarization rejects.
+# Reuse the entitlements Xcode derived from the build settings when it wrote them (a local archive), and
+# always make sure of the ones the app needs (audio input, Apple Events); see write-entitlements.sh.
 XCODE_ENTITLEMENTS="${TARGET_TEMP_DIR}/${FULL_PRODUCT_NAME}.xcent"
-if [ -f "${XCODE_ENTITLEMENTS}" ]; then
-    cp "${XCODE_ENTITLEMENTS}" "${ENTITLEMENTS}"
-    /usr/libexec/PlistBuddy -c "Delete :com.apple.security.get-task-allow" "${ENTITLEMENTS}" 2>/dev/null || true
-else
-    /usr/libexec/PlistBuddy -c "Add :com.apple.security.device.audio-input bool true" "${ENTITLEMENTS}"
-fi
+"${PROJECT_DIR}/scripts/write-entitlements.sh" "${XCODE_ENTITLEMENTS}" "${ENTITLEMENTS}"
 
 if [ "${UNSIGNED}" = "NO" ]; then
     # Sparkle's nested code must be signed first (inside-out) or notarization rejects the app.
