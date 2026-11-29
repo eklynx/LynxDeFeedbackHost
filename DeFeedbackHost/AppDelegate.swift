@@ -104,6 +104,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if !Self.isRunningUnderXCTest { host.sleepPrevention = IOKitSleepPrevention() }
         web.updateSource = updates
         web.warningSources = [updates, permissions, streamDeckPlugin]
         web.shutdownSettings = shutdownSettings

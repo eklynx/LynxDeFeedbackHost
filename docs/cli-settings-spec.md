@@ -1,10 +1,11 @@
 # CLI-settable host settings specification
 
-Five host settings are individual `UserDefaults` keys in the `com.eklynx.sound.DeFeedbackHost` domain so they can be read and set with `defaults`. Code: `HostPreferences` and `SettingsStore` in `DeFeedbackHost/SettingsStore.swift`; live apply in `AudioHost.applyExternalPreferences`. Tests: `HostPreferencesTests` in `DeFeedbackHostTests/SettingsStoreTests.swift`.
+Six host settings are individual `UserDefaults` keys in the `com.eklynx.sound.DeFeedbackHost` domain so they can be read and set with `defaults`. Code: `HostPreferences` and `SettingsStore` in `DeFeedbackHost/SettingsStore.swift`; live apply in `AudioHost.applyExternalPreferences`. Tests: `HostPreferencesTests` in `DeFeedbackHostTests/SettingsStoreTests.swift`.
 
 | Key | Type | Default | Notes |
 |---|---|---|---|
 | `Host.autoRunOnStartup` | bool | false | Start the plugin host automatically on launch |
+| `Host.preventSleep` | bool | false | Keep the Mac awake and the screen saver off while the app runs (`docs/power-spec.md`) |
 | `Host.newInstancesStartMuted` | bool | false | |
 | `Host.newInstancesStartBypassed` | bool | false | |
 | `Host.parallelRendering` | bool | false | Locked while running |
@@ -26,7 +27,7 @@ defaults delete com.eklynx.sound.DeFeedbackHost Host.autoRunOnStartup   # re-cre
 |---|---|---|
 | P1 | Saving writes each setting to its own key; the `HostSettings` blob no longer contains them | `savingWritesEachPreferenceToItsOwnKey`, `theBlobNoLongerHoldsThem` |
 | P2 | An old blob that still has them migrates into the keys on first load | `anOldBlobMigratesIntoTheKeys` |
-| P3 | A fresh install creates all five keys so `defaults read` works | `aFreshInstallCreatesDiscoverableDefaults` |
+| P3 | A fresh install creates all six keys so `defaults read` works | `aFreshInstallCreatesDiscoverableDefaults` |
 | P4 | An individual key wins over the blob | `anIndividualKeyBeatsTheBlob` |
 | P5 | Bools accept `-bool`, 0/1, true/false/yes/no; ints accept `-int` or a numeric string | `cliStyleValuesAreUnderstood` |
 | P6 | Invalid/unknown values are ignored, never fatal | `invalidValuesAreIgnoredNotFatal` |
@@ -38,7 +39,7 @@ defaults delete com.eklynx.sound.DeFeedbackHost Host.autoRunOnStartup   # re-cre
 Device UIDs/names and sample rates, selected instance, plugin identity, per-instance settings, web server settings. Web password is in the Keychain and stays there.
 
 ## Implementation notes
-- `HostSettings` still carries the five fields in memory (so the rest of the app and its tests are unchanged); only persistence changed. It now has an explicit `CodingKeys` and `encode(to:)` that omits them, while `init(from:)` still reads them from old blobs for migration.
+- `HostSettings` still carries the six fields in memory (so the rest of the app and its tests are unchanged); only persistence changed. It now has an explicit `CodingKeys` and `encode(to:)` that omits them, while `init(from:)` still reads them from old blobs for migration.
 - Deleting a key doesn't reset it to a default: the next load re-creates it from the legacy/in-memory value. Delete the key and relaunch to see it re-created; set an explicit value to change behaviour.
 - Edits made while the host is running to `Host.bufferSize`/`Host.parallelRendering` are held back (the UI locks them too) and applied from `stop()`.
 - Fixed a regression I introduced mid-change: corrupt blob data must still load as pristine defaults (existing test caught it).

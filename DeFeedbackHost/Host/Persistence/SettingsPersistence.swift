@@ -159,6 +159,7 @@ final class SettingsPersistence {
         host.apply(external, includingLockedWhileRunning: unlocked)
 
         applied.autoRunOnStartup = external.autoRunOnStartup
+        applied.preventSleep = external.preventSleep
         applied.newInstancesStartMuted = external.newInstancesStartMuted
         applied.newInstancesStartBypassed = external.newInstancesStartBypassed
         if unlocked {

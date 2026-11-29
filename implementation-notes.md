@@ -657,3 +657,12 @@ Built in parallel against the Phase 0 contract (#31 system, #30 API, #32 web pag
 - **Fix:** `scripts/write-entitlements.sh` (new, so it can be tested; the old inline code deleted its plist before anything could look at it) always adds Apple Events and audio input, on top of Xcode's `.xcent` when there is one. `verify-release.sh` now fails the build if the signed app lacks either. It reads them with PlistBuddy because `plutil -extract` treats the dots in the key names as nested keys.
 - **Unexplained:** the real shutdown worked on the affected Mac without the entitlement. Not needed for the fix; the diagnostics log from #73 stays to help if it matters.
 - **Not verified:** the entitlement in a real CI-signed build and the prompt on the second Mac; the next nightly after merge is the test (hosted runner).
+
+# Prevent sleep and screen saver (#75)
+
+- **What:** Settings › General section "App Startup State" is now "Application State" and has a "Prevent sleep and screen saver" toggle. Spec: `docs/power-spec.md`; contract: `Power/SleepPrevention.swift`.
+- **Decisions not in the request:** it holds off idle system sleep and idle display sleep (the display one is what stops the screen saver); active whenever the app runs and the toggle is on, not tied to the host's Start/Stop; stored as `Host.preventSleep` beside `autoRunOnStartup` (default off, scriptable with `defaults write`, documented in `debug-settings.md`).
+- **Wiring:** `AudioHost.preventSleep`'s `didSet` calls `sleepPrevention.setActive(...)`, so the toggle, the restore at launch and an external `defaults write` all take the same path. `AudioHost.sleepPrevention` is `Inert` until `AppDelegate.applicationDidFinishLaunching` installs `IOKitSleepPrevention` (not under XCTest), so tests never change the Mac's power state.
+- **Tradeoff:** no explicit release at quit. IOKit assertions belong to the process and macOS drops them when it ends, so an `applicationWillTerminate` hook would only add code.
+- **Cannot be prevented:** manual Sleep, lid close, low battery. The footer says so.
+- **Not verified:** that a real Mac stays awake and the saver stays off for a long idle period; check `pmset -g assertions` and wait past the screen saver delay.

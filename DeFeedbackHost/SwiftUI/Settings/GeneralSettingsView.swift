@@ -61,12 +61,15 @@ struct GeneralSettingsView: View {
 
             Section {
                 Toggle("Auto-run host on application startup", isOn: $host.autoRunOnStartup)
+                Toggle("Prevent sleep and screen saver", isOn: $host.preventSleep)
             } header: {
-                Text("App Startup State")
+                Text("Application State")
             } footer: {
                 Text("""
                     On application start, assuming all the devices are connected and configured properly, \
-                    the plugin host will automatically run.
+                    the plugin host will automatically run. Prevent sleep and screen saver keeps the Mac awake \
+                    and the screen saver off while this app is running. It can't stop a manual Sleep, closing \
+                    the lid, or a low battery.
                     """)
                 .font(.caption)
                 .foregroundStyle(.secondary)

@@ -22,6 +22,7 @@ extension AudioHost {
             outputSampleRate: deviceSelection.rateToSave(.output),
             parallelRendering: parallelRendering,
             autoRunOnStartup: autoRunOnStartup,
+            preventSleep: preventSleep,
             newInstancesStartMuted: newInstancesMuted,
             newInstancesStartBypassed: newInstancesBypassed,
             selectedInstanceIndex: selectedInstanceIndex,
@@ -42,6 +43,7 @@ extension AudioHost {
     /// locked while running, so `includingLockedWhileRunning` is false then and those wait.
     func apply(_ external: HostPreferences, includingLockedWhileRunning: Bool) {
         if external.autoRunOnStartup != autoRunOnStartup { autoRunOnStartup = external.autoRunOnStartup }
+        if external.preventSleep != preventSleep { preventSleep = external.preventSleep }
         if external.newInstancesStartMuted != newInstancesMuted { newInstancesMuted = external.newInstancesStartMuted }
         if external.newInstancesStartBypassed != newInstancesBypassed { newInstancesBypassed = external.newInstancesStartBypassed }
         guard includingLockedWhileRunning else { return }
