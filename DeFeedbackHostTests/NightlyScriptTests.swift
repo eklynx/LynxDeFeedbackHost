@@ -87,14 +87,14 @@ struct NightlyScriptTests {
 
     // MARK: N2 / N3: when to build
 
-    @Test("N2: the very first nightly is built when there is no earlier nightly or release")
+    @Test("N2: the very first nightly is built when there is no earlier nightly")
     func firstNightlyBuilds() throws {
         let repo = try makeRepo()
         defer { try? FileManager.default.removeItem(at: repo) }
         let result = try decide(in: repo)
         #expect(result.status == 0, "\(result.all)")
         #expect(result.values["build"] == "true")
-        #expect(result.values["reason"] == "no earlier nightly or release")
+        #expect(result.values["reason"] == "no earlier nightly")
     }
 
     @Test("N2: skipped when main is still at the commit of the newest nightly")
@@ -110,21 +110,31 @@ struct NightlyScriptTests {
         #expect(result.values["reason"] == "main has not changed since nightly-0.1.1-20261102030000.bbbbbbb")
     }
 
-    @Test("N2: skipped when main is at the newest release, even with older nightlies")
-    func sameCommitAsReleaseSkips() throws {
+    @Test("N2: a release or pre-release at main does not skip the nightly")
+    func releaseAtHeadStillBuilds() throws {
         let repo = try makeRepo()
         defer { try? FileManager.default.removeItem(at: repo) }
         try git(["tag", "nightly-0.1.1-20261101030000.aaaaaaa"], in: repo)
         try commit("release commit", in: repo)
         try git(["tag", "v0.2.0"], in: repo)
-        try git(["tag", "0.1.9"], in: repo)         // an older bare tag must not win
+        try git(["tag", "v0.3.0-beta.1"], in: repo)
 
         let result = try decide(in: repo)
-        #expect(result.values["build"] == "false", "\(result.all)")
-        #expect(result.values["reason"] == "main is at release v0.2.0")
+        #expect(result.values["build"] == "true", "\(result.all)")
+        #expect(result.values["reason"] == "main has new commits since the last nightly")
     }
 
-    @Test("N2: built when main has new commits since the last nightly and release")
+    @Test("N2: with only a release and no nightly yet, the first nightly is built")
+    func releaseOnlyStillBuilds() throws {
+        let repo = try makeRepo()
+        defer { try? FileManager.default.removeItem(at: repo) }
+        try git(["tag", "v0.2.0"], in: repo)
+        let result = try decide(in: repo)
+        #expect(result.values["build"] == "true", "\(result.all)")
+        #expect(result.values["reason"] == "no earlier nightly")
+    }
+
+    @Test("N2: built when main has new commits since the last nightly")
     func newCommitsBuild() throws {
         let repo = try makeRepo()
         defer { try? FileManager.default.removeItem(at: repo) }
@@ -133,7 +143,7 @@ struct NightlyScriptTests {
         try commit("a new change", in: repo)
         let result = try decide(in: repo)
         #expect(result.values["build"] == "true", "\(result.all)")
-        #expect(result.values["reason"] == "main has new commits since the last nightly or release")
+        #expect(result.values["reason"] == "main has new commits since the last nightly")
     }
 
     @Test("N3: force builds even when nothing changed")

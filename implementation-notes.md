@@ -625,3 +625,10 @@ Built in parallel against the Phase 0 contract (#31 system, #30 API, #32 web pag
 - **Bugs caught by my tests:** an apostrophe in a test stub's `printf '...'` broke the shell script; a multi-line notes body split the stub's call log across lines.
 - **Pruned nightlies:** the start tag is the newest nightly that still exists, so pruning older ones doesn't matter (the newest is always kept).
 - **Not verified:** the real generate-notes API call and `gh release list` ran nowhere; the next nightly or pre-release is their test. The page's "Full Changelog" link should name the previous build of the same kind.
+
+## Nightly no longer skips after a release or pre-release (#3)
+
+- **Change:** `should-build-nightly.sh` skips only when `main` is at the newest nightly tag. A release or pre-release at `main` no longer counts; the nightly is a different build on its own channel, and its changelog now starts at the previous nightly (V20).
+- **Shallow clones:** the loud failure now needs no nightly tag and no tags at all; with any tag present but no nightly, the first nightly builds.
+- **Same-commit tags:** nightly tags are `nightly-X.Y.Z-<stamp>.<hash>`, so a nightly on a release commit doesn't clash with the release tag.
+- **Not verified:** the scheduled run itself; the next 03:00 UTC run after a release is its test.

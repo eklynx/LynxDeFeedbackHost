@@ -1,6 +1,7 @@
 name: Nightly
 
-# Every night (03:00 UTC), and by hand: if main has new commits since the last nightly or release,
+# Every night (03:00 UTC), and by hand: if main has new commits since the last nightly (a release or
+# pre-release does not count),
 # build, sign and notarize a nightly and publish it to the Nightly update channel (a GitHub
 # pre-release plus an appcast item on the `nightly` channel), then keep only the newest 7 nightlies.
 # The build itself is build-and-publish.yml, shared with the release. Rules: docs/nightly-spec.md.
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Build even if main has not changed since the last nightly or release'
+        description: 'Build even if main has not changed since the last nightly'
         type: boolean
         default: false
       dry_run:
