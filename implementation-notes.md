@@ -634,3 +634,10 @@ Built in parallel against the Phase 0 contract (#31 system, #30 API, #32 web pag
 - **Flag scope:** `forceReinstall` is set only by `presentReinstall` and cleared by every probe, ordinary check, no-Sparkle fallback and finished cycle, so a background probe can't report a forced update.
 - **Pure rules** live in `ReinstallPolicy.swift` (no Sparkle import) so they are unit-tested; the Sparkle file only adapts them.
 - **Not verified:** the real Sparkle flow against the live feed (needs a manual run; steps are on #71).
+
+## Nightly no longer skips after a release or pre-release (#3)
+
+- **Change:** `should-build-nightly.sh` skips only when `main` is at the newest nightly tag. A release or pre-release at `main` no longer counts; the nightly is a different build on its own channel, and its changelog now starts at the previous nightly (V20).
+- **Shallow clones:** the loud failure now needs no nightly tag and no tags at all; with any tag present but no nightly, the first nightly builds.
+- **Same-commit tags:** nightly tags are `nightly-X.Y.Z-<stamp>.<hash>`, so a nightly on a release commit doesn't clash with the release tag.
+- **Not verified:** the scheduled run itself; the next 03:00 UTC run after a release is its test.

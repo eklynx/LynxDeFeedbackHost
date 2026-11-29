@@ -8,7 +8,7 @@ Source of truth in code: `.github/workflows/nightly.yml`, the shared `.github/wo
 
 ## Model
 
-Every night at 03:00 UTC, if `main` has new commits since the last nightly or release, a **nightly**
+Every night at 03:00 UTC, if `main` has new commits since the last nightly, a **nightly**
 is built, Developer ID signed, notarized and published as a GitHub **pre-release**, with an appcast item
 on the `nightly` update channel (only users who chose Nightly in Settings are offered it). Only the
 newest 7 nightlies are kept. A nightly and a release use the very same build (`build-and-publish.yml`);
@@ -16,7 +16,7 @@ only the version, the tag, the channel and the release notes differ.
 
 ```text
 nightly.yml (03:00 UTC, or Run workflow)
-  decide   should-build-nightly.sh: main moved since the newest nightly / release tag?  (force overrides)
+  decide   should-build-nightly.sh: main moved since the newest nightly tag?  (force overrides)
   build    build-and-publish.yml kind=nightly   (guard, tests, sign, notarize, verify, release, appcast)
   prune    prune-builds.yml kind=nightly: keep the newest N (7): take the older ones out of
            appcast.xml and push it, THEN delete their GitHub Releases and tags
@@ -27,7 +27,7 @@ nightly.yml (03:00 UTC, or Run workflow)
 | Id | Rule | Test |
 |----|------|------|
 | N1 | The nightly runs daily at 03:00 UTC and by hand, never for a pull request, only from `main`, and never at the same time as a release (one shared concurrency group). | `nightlyTriggers` |
-| N2 | A nightly is skipped when `main` is at the commit of the newest `nightly-*` tag or of the newest release tag; it is built when there is no earlier nightly or release, or `main` has new commits. A shallow clone without tags fails instead of guessing. | `firstNightlyBuilds`, `sameCommitAsNightlySkips`, `sameCommitAsReleaseSkips`, `newCommitsBuild`, `shallowCloneFails`, `decisionGoesToGithubOutput` |
+| N2 | A nightly is skipped only when `main` is at the commit of the newest `nightly-*` tag. Releases and pre-releases don't count: a release at `main` still gets a nightly. It is built when there is no earlier nightly, or `main` has new commits. A shallow clone without tags fails instead of guessing. | `firstNightlyBuilds`, `sameCommitAsNightlySkips`, `releaseAtHeadStillBuilds`, `releaseOnlyStillBuilds`, `newCommitsBuild`, `shallowCloneFails`, `decisionGoesToGithubOutput` |
 | N3 | `force` builds even when nothing changed. | `forceBuilds` |
 | N4 | A nightly is the latest release version with patch + 1, plus `-<UTC stamp>.<7-char hash>`; its tag is `nightly-<full version>`, its channel `nightly`, its marketing version plain `X.Y.Z` and its build number the stamp. | `nightlyVersionShape` |
 | N5 | A nightly is published as a GitHub pre-release, never "latest", with the fixed note "Automatic nightly build of main at <commit>. Not a release." followed by the changes since the previous nightly (V20 to V22); a release gets the changes since the previous release. | `nightlyReleaseNotes`, `changelogSinceThePreviousBuild` |
