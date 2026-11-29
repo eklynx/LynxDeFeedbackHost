@@ -3,6 +3,17 @@
   <channel>
     <title>Lynx DeFeedback Host</title>
     <item>
+      <title>Version 0.2.1-20261129073823.5ccacde</title>
+      <pubDate>Sun, 29 Nov 2026 07:41:19 GMT</pubDate>
+      <link>https://github.com/eklynx/LynxDeFeedbackHost/releases/tag/nightly-0.2.1-20261129073823.5ccacde</link>
+      <sparkle:channel>nightly</sparkle:channel>
+      <sparkle:version>20261129073823</sparkle:version>
+      <sparkle:shortVersionString>0.2.1-20261129073823.5ccacde</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/eklynx/LynxDeFeedbackHost/releases/tag/nightly-0.2.1-20261129073823.5ccacde</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/eklynx/LynxDeFeedbackHost/releases/download/nightly-0.2.1-20261129073823.5ccacde/DeFeedbackHost-0.2.1-20261129073823.5ccacde.dmg" length="5786133" type="application/octet-stream" sparkle:edSignature="GIoCXvKrQ1SvDbKUkuK7X/0oIeQHI1HXOo4pKeb9Jwzn+DpLh8E1aZvD8MqcI7opR5TmbkR8cr0R9Mtj6L30DA=="/>
+    </item>
+    <item>
       <title>Version 0.2.1-20261129062350.7fcc6e5</title>
       <pubDate>Sun, 29 Nov 2026 06:26:52 GMT</pubDate>
       <link>https://github.com/eklynx/LynxDeFeedbackHost/releases/tag/nightly-0.2.1-20261129062350.7fcc6e5</link>
