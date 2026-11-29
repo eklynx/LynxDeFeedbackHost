@@ -666,3 +666,10 @@ Built in parallel against the Phase 0 contract (#31 system, #30 API, #32 web pag
 - **Tradeoff:** no explicit release at quit. IOKit assertions belong to the process and macOS drops them when it ends, so an `applicationWillTerminate` hook would only add code.
 - **Cannot be prevented:** manual Sleep, lid close, low battery. The footer says so.
 - **Not verified:** that a real Mac stays awake and the saver stays off for a long idle period; check `pmset -g assertions` and wait past the screen saver delay.
+
+# Nightly version follows the newest pre-release (#77)
+
+- **Why:** after `v0.3.0-beta.1` nightlies stayed `0.2.1-...` (rule N4 looked at releases only), so they read older than the beta. Updates were never affected: Sparkle orders by build number.
+- **Rule:** a nightly's X.Y.Z is the latest release + patch 1, or the highest pre-release X.Y.Z when that is higher. A pre-release at or below the latest release is ignored, so releasing `v0.3.0` puts nightlies on `0.3.1`.
+- **Decisions not in the request:** `base_tag` stays the latest release tag (nothing reads it but tests); a nightly shares its marketing version, and so its plugin version line `0.3.0.N`, with the beta.
+- **Not verified:** a real nightly on live GitHub; the next one after merge should be `0.3.0-...`.
