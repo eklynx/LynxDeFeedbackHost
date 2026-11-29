@@ -310,6 +310,38 @@ struct NightlyScriptTests {
         #expect(result.values["build_number"] == "20261125030000")
     }
 
+    /// The nightly's marketing version in a repo with these tags.
+    private func nightlyVersion(tags: [String]) throws -> String? {
+        let repo = try makeRepo()
+        defer { try? FileManager.default.removeItem(at: repo) }
+        for tag in tags { try git(["tag", tag], in: repo) }
+        let result = try run("/bin/sh", [repoRoot.appending(path: "scripts/compute-version.sh").path],
+                             environment: ["VERSION_KIND": "nightly", "VERSION_TIMESTAMP": "20261125030000", "VERSION_SHA": "ab12cd3"],
+                             in: repo)
+        #expect(result.status == 0, "\(result.all)")
+        return result.values["marketing_version"]
+    }
+
+    @Test("N4: a nightly after a pre-release carries the pre-release's X.Y.Z")
+    func nightlyFollowsNewestPrerelease() throws {
+        #expect(try nightlyVersion(tags: ["v0.2.0", "v0.3.0-beta.1"]) == "0.3.0")
+    }
+
+    @Test("N4: with several pre-releases the highest X.Y.Z wins")
+    func nightlyUsesHighestPrerelease() throws {
+        #expect(try nightlyVersion(tags: ["v0.2.0", "v0.3.0-beta.1", "v0.3.0-beta.2", "v0.4.0-beta.1"]) == "0.4.0")
+    }
+
+    @Test("N4: a pre-release at or below the latest release is ignored")
+    func nightlyIgnoresStalePrerelease() throws {
+        #expect(try nightlyVersion(tags: ["v0.3.0", "v0.3.0-beta.1", "v0.2.9-beta.4"]) == "0.3.1")
+    }
+
+    @Test("N4: a pre-release equal to the latest release + patch 1 changes nothing")
+    func nightlyAtPatchPlusOne() throws {
+        #expect(try nightlyVersion(tags: ["v0.2.0", "v0.2.1-beta.1"]) == "0.2.1")
+    }
+
     private func releaseCreateCall(channel: String, notes: String?) throws -> String {
         try ghCalls(channel: channel, notes: notes).first { $0.hasPrefix("release create") } ?? ""
     }

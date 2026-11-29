@@ -42,10 +42,12 @@
 # Rules:
 #   * The latest version is the highest tag of the form vX.Y.Z or X.Y.Z (old releases were tagged
 #     without the "v"), compared numerically (0.10.0 is newer than 0.9.0).
-#   * Nightly tags and pre-release tags (v1.2.0-beta.1) never count, so nightlies can't move the
-#     release number.
+#   * Nightly tags and pre-release tags (v1.2.0-beta.1) never count as the latest version, so nightlies
+#     can't move the release number. (A pre-release only lifts the nightly's X.Y.Z, see Nightly below.)
 #   * Release: the latest version bumped by VERSION_BUMP. Nightly: the latest with patch + 1, plus
-#     the suffix. With no tag at all the release is 1.0.0 and a nightly is 1.0.1-...
+#     the suffix, unless a pre-release leads to a higher X.Y.Z (v0.3.0-beta.1 after v0.2.0): then that
+#     X.Y.Z, so a nightly never reads older than the pre-release it follows. A pre-release at or below
+#     the latest release is ignored. With no tag at all the release is 1.0.0 and a nightly is 1.0.1-...
 #   * Prerelease: the release it leads to (the latest bumped by VERSION_BUMP, exactly as a release),
 #     then -<label>.<N>, where N is one more than the highest existing v<X.Y.Z>-<label>.<N> tag. A
 #     different label or version starts again at 1.
@@ -59,7 +61,7 @@ GITHUB_OUTPUT_FLAG=NO
 while [ $# -gt 0 ]; do
     case "$1" in
         --github-output) GITHUB_OUTPUT_FLAG=YES; shift ;;
-        -h|--help) sed -n '2,53p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,55p' "$0"; exit 0 ;;
         *) die "unknown option: $1" ;;
     esac
 done
@@ -102,7 +104,18 @@ IFS="${OLD_IFS}"
 MAJOR="$1"; MINOR="$2"; PATCH="$3"
 
 if [ "${KIND}" = "nightly" ]; then
-    PATCH=$((PATCH + 1))
+    # The upcoming version: the latest release + patch 1, unless a pre-release already leads to something higher.
+    PRE="$(git tag --list | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+-[a-z]+\.[0-9]+$' | sed 's/^v//; s/-.*$//' \
+        | sort -t. -k1,1nr -k2,2nr -k3,3nr | head -n 1)"
+    TOP="$(printf '%s\n%s\n' "${LATEST}" "${PRE}" | grep -v '^$' | sort -t. -k1,1nr -k2,2nr -k3,3nr | head -n 1)"
+    if [ -n "${PRE}" ] && [ "${TOP}" = "${PRE}" ] && [ "${PRE}" != "${LATEST}" ]; then
+        OLD_IFS="${IFS}"; IFS=.
+        set -- ${PRE}
+        IFS="${OLD_IFS}"
+        MAJOR="$1"; MINOR="$2"; PATCH="$3"
+    else
+        PATCH=$((PATCH + 1))
+    fi
 elif [ "${NO_TAGS}" = "NO" ]; then
     case "${BUMP}" in
         major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
