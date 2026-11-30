@@ -99,6 +99,11 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/derived" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" \
             | tee "$RUNNER_TEMP/archive.log"
+      - name: Check the Help Book is in the app
+        run: |
+          APP="$(ls -d "$RUNNER_TEMP"/DeFeedbackHost.xcarchive/Products/Applications/*.app | head -n 1)"
+          test -s "$APP/Contents/Resources/DeFeedbackHost.help/Contents/Resources/en.lproj/search.helpindex" \
+              || { echo "::error::the app has no Help Book"; exit 1; }
       - name: Check the image
         run: |
           DMG="$(ls build/*.dmg | head -n 1)"
@@ -139,12 +144,33 @@ jobs:
       - name: Lint
         run: swiftlint lint --strict --reporter github-actions-logging
 
+  # The help: builds the website and the Help Book from help/src and fails on a broken link or image.
+  # Spec: docs/help-spec.md (H1 to H4).
+  help-build:
+    name: Build the help
+    runs-on: ${{ fromJSON(inputs.runner || vars.RUNNER_LABEL || '"xcode-27"') }}   # macOS: hiutil builds the Help Book's search index
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the website and the Help Book
+        run: |
+          cd help
+          npm ci --no-audit --no-fund
+          node build.mjs --book
+      - name: Check the Help Book
+        run: |
+          BOOK=build/help/DeFeedbackHost.help
+          test -f "$BOOK/Contents/Info.plist"
+          test -f "$BOOK/Contents/Resources/en.lproj/index.html"
+          test -s "$BOOK/Contents/Resources/en.lproj/search.helpindex"
+          test -f build/help/web/index.html
+
   # The one check to require in branch protection: it fails if any job above failed, was
   # cancelled or was skipped, so adding jobs later only means adding them to `needs`.
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [app-build-test, dmg-smoke, swiftlint]
+    needs: [app-build-test, dmg-smoke, swiftlint, help-build]
     runs-on: ubuntu-latest
     steps:
       - name: All required jobs passed

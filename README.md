@@ -12,6 +12,9 @@ This app does NOT provide the de-feedback functionality itself.  It requires you
 MacOS 27 or newer required due to usage of the new AVFAudio library function [withAudioUnit](https://developer.apple.com/documentation/avfaudio/avaudiounit/withaudiounit(_:\)-66uo7) that gives thread-safe access to the underlying audio unit.
 iPad version is not currently possible as iOS requires AUv3 audio units and AlphaLabs has not provided one. As soon as an AUv3 version is available, I do plan on trying to adapt this application to iOS.
 
+## Help:
+The full user guide is built into the app (Help › DeFeedback Host Help) and online at <https://eklynx.github.io/LynxDeFeedbackHost/help/>. It covers every setting, the Stream Deck actions, shutdown, updates and troubleshooting. The pages are written in [`help/src`](help/src); see [docs/help-spec.md](docs/help-spec.md).
+
 ## Usage:
 ### The Application:
 The application itself is fairly self-explanatory if you are familiar with audio processing.  The input and output devices, the buffer size, and the sample rate cannot be changed while the host is running.  The input and output devices must be operating at the same sample rate for the host to be enabled.  Instance can be created and deleted at any time, even while running.  Their input and output channels also can be changed live.  Settings pages allow for defining startup behavior (auto-start),  turning on/off the web server, configure auth settings for the web server, and installing the streamdeck plugin.
@@ -25,7 +28,7 @@ Plugin-level settings are shared between all actions.  Changing values in one ac
 - username: if authentication is required, the specified username
 - password: if authentication is required, the specified password
 
-Currently three key actions are supported:
+Currently three key actions and a shutdown key are supported (the shutdown key is described in the [Help](https://eklynx.github.io/LynxDeFeedbackHost/help/shutdown.html)):
 - Mute - mutes a specified plugin instance on the host
   - Settings:
     - InstanceName: the name of the instance to mute/unmute.
@@ -48,7 +51,7 @@ Currently three key actions are supported:
     - ![Strength Bypassed Plugin](./docs/images/strength-bypassed-plugin.png) Plugin is bypassed
     - ![Strength Invalid](./docs/images/strength-invalid-value.png) Error state: invalid strength value in action settings
 
-Future planned actions is a encoder to set strength (rotary knob).
+The Strength action also works as a dial on Stream Decks that have one (see [docs/streamdeck-encoder-spec.md](docs/streamdeck-encoder-spec.md)).
 
 Plugin Error states:
 - Cannot contact host. Check that host is running, web server is active and can be reached, and authentication settings are correct.
@@ -84,7 +87,6 @@ As I am currently an unemployed software engineer I have not been able to afford
 So if you wish to donate, click on the '[Sponsor](https://github.com/sponsors/eklynx)' button above!
 
 ## Future Features:
-- Stream Deck encoder support - High priority. Med complexity.  The encoder can let you scroll through strength percentages instead of having pre-set buttons.  I want to make sure it doesnt spam the web server so it should wait a little (100ms?) after the last change to the encoder before sending the updated value to the host.  I also need to figure out a good way to actual display the value and instance.
 - Launch agent to keep the service running - High priority, med complexity.  I would want a launch agent service that just monitors if the application is still running, and starts it back up if it has crashed (but also obeying restart/shutdown signals for the system).  Or I could have a daemon mode for the service so it just runs as a service without the UI, and the UI would just be control of the background service. This is the final step for the full headless setup.
 - I/O Recording - Med priority, Med-high complexity.  If weirdness happens through the plugin, it might be nice to have the before and after audio files to try to recreate the issue.  If i can implement recording of the input and output signals without sacrificing efficiency, this would be a good feature to add.
 - Stereo support - Low Priority. Low Complexity. All my personal use cases are mono channels.  Need to ask Alpha Labs if the stereo channels actually learn with each other, or are completely separate processing anyway.  If separate, this can lower instances.

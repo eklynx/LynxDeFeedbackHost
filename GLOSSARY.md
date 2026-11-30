@@ -33,3 +33,9 @@ During a Stream Deck shutdown attempt, the key that is currently shown in red an
 
 **Sleep prevention**
 The app holding the Mac awake and the screen saver off while it runs, when the user has turned it on.
+
+**Help Book**
+The built-in help, opened from the Help menu in the system's Help Viewer. It is made from the same pages as the online help.
+
+**Online help**
+The same help pages published as a website, for reading in a browser.

@@ -1,0 +1,70 @@
+name: Help
+
+# Publishes the help website to gh-pages under /help/ whenever the help changes on main (and by hand).
+# It builds help/src with help/build.mjs (the same pages the app's Help Book is made from) and replaces ONLY the
+# help/ folder of gh-pages, so it can't touch appcast.xml. Rules: docs/help-spec.md (H6, H7).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'help/**'
+      - 'docs/images/**'
+      - '.github/workflows/help.yml'
+  workflow_dispatch:
+
+# Its own group: the release group allows one waiting run, so sharing it could displace a queued nightly.
+# The appcast and help publishes push different paths of gh-pages and rebase over each other.
+concurrency:
+  group: help-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # the push to gh-pages
+
+jobs:
+  publish:
+    name: Build and publish the help
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Only from main
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::The help is published from main only (this run is on $GITHUB_REF)."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - name: Build the website
+        run: |
+          cd help
+          npm ci --no-audit --no-fund
+          node build.mjs
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+      - name: Replace help/ on gh-pages
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf help
+          mkdir help
+          cp -R ../build/help/web/. help/
+          # Keep the branch's own README true: it now serves two things.
+          printf '%s\n\n%s\n%s\n%s\n' '# Published site' \
+            'This branch is served through GitHub Pages. It holds `appcast.xml` (the Sparkle update feed, written by `scripts/publish-update.sh`) and `help/` (the help website, written by `.github/workflows/help.yml`).' \
+            'Do not edit it by hand.' '' > README.md
+          git add -A help README.md
+          if git diff --cached --quiet; then
+            echo "The published help is already up to date."
+            exit 0
+          fi
+          git commit -m "Publish the help ($GITHUB_SHA)"
+          for attempt in 1 2 3; do
+            git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && exit 0
+            echo "push failed (attempt $attempt); retrying"
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push the help to gh-pages."
+          exit 1

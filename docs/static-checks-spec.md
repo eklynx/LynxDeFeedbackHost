@@ -12,7 +12,7 @@ is pinned by a test in `DeFeedbackHostTests/StaticChecksTests.swift`.
 | S4 | `.swiftlint.yml` skips generated and third-party code (`build`, `streamdeck`) and the test targets, and there is no `.swiftlint.baseline.json`: findings are fixed, not recorded. |
 | S5 | `codeql.yml` analyzes Swift (manual build), JavaScript/TypeScript and the GitHub Actions workflows, with `security-events: write` only on the analyze job. |
 | S6 | CodeQL is **disabled** (issue #34): no `push`, `pull_request` or `schedule` trigger is active, only `workflow_dispatch`, because CodeQL cannot analyze Swift 6.4 or trace an Xcode 27 build. |
-| S7 | Dependabot checks `github-actions`, `npm` (`/streamdeck`) and `swift` (the Xcode project's Sparkle package) every week. |
+| S7 | Dependabot checks `github-actions`, `npm` (`/streamdeck` and `/help`) and `swift` (the Xcode project's Sparkle package) every week. |
 | S8 | Minor and patch updates of each ecosystem are grouped into one PR; a major update is its own PR. |
 
 ## Keeping it clean

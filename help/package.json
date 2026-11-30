@@ -1,0 +1,17 @@
+{
+    "name": "defeedback-host-help",
+    "private": true,
+    "type": "module",
+    "description": "Builds the DeFeedback Host help (help/src/*.md) into the website and the in-app Help Book. See docs/help-spec.md.",
+    "scripts": {
+        "build": "node build.mjs",
+        "build:book": "node build.mjs --book"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "dependencies": {
+        "markdown-it": "^15.0.3",
+        "markdown-it-anchor": "^10.1.0"
+    }
+}

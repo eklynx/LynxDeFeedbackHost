@@ -358,6 +358,7 @@
 				9B7EDE473076A46300860000 /* Build Stream Deck Plugin */,
 				9B7EDE44307636EB00860000 /* Copy Stream Deck Plugin in to application  bundle */,
 				9B1A5E0130A0000000000001 /* Copy Launch Agent in to application bundle */,
+				9B1A5E0130A0000000000009 /* Build Help Book */,
 				9B91D9F6307821EF00641951 /* Create DMG */,
 				9B91D9F73078223A00641951 /* Notorize DMG */,
 			);
@@ -484,6 +485,19 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		9B1A5E0130A0000000000009 /* Build Help Book */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Build Help Book";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = (
+				"# Builds help/ into the Help Book and copies it into the app, so Create DMG signs it with the app.",
+				"# TEMPORARY (issue #4): runs on every build so Run/Debug builds have the book. Before merging, set runOnlyForDeploymentPostprocessing back to 1.",
+				"sh \"${PROJECT_DIR}/scripts/build-help.sh\"",
+				"",
+			);
+		};
 		9B7EDE473076A46300860000 /* Build Stream Deck Plugin */ = {
 			isa = PBXShellScriptBuildPhase;
 			name = "Build Stream Deck Plugin";

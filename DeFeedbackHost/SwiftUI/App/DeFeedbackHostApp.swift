@@ -36,6 +36,7 @@ struct DeFeedbackHostApp: App {
             CommandGroup(replacing: .appSettings) {
                 SettingsCommand()
             }
+            HelpCommands()
         }
 
         Window("About \(AppInfo.name)", id: Self.aboutWindowID) {

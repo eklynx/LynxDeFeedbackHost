@@ -25,6 +25,13 @@
 	<key>SUAllowsAutomaticUpdates</key>
 	<false/>
 
+	<!-- The built-in Help Book (help/ builds it into the app's Resources; spec: docs/help-spec.md).
+	     Must match HelpLocations.bookFolder and bookName. -->
+	<key>CFBundleHelpBookFolder</key>
+	<string>DeFeedbackHost.help</string>
+	<key>CFBundleHelpBookName</key>
+	<string>com.eklynx.sound.DeFeedbackHost.help</string>
+
 	<!-- Local Network permission probe (issue #14): the browse for this Bonjour type is what raises
 	     the system prompt at launch. Must match LocalNetworkPermission.serviceType. -->
 	<key>NSBonjourServices</key>
