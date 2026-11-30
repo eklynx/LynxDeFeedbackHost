@@ -489,10 +489,11 @@
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			name = "Build Help Book";
-			runOnlyForDeploymentPostprocessing = 1;
+			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = (
 				"# Builds help/ into the Help Book and copies it into the app, so Create DMG signs it with the app.",
+				"# TEMPORARY (issue #4): runs on every build so Run/Debug builds have the book. Before merging, set runOnlyForDeploymentPostprocessing back to 1.",
 				"sh \"${PROJECT_DIR}/scripts/build-help.sh\"",
 				"",
 			);
