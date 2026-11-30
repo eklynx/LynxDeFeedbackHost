@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-order: 10
+order: 11
 summary: Every warning and banner the app shows, what it means and how to fix it.
 ---
 

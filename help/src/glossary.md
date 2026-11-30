@@ -1,6 +1,6 @@
 ---
 title: Glossary
-order: 12
+order: 13
 summary: The words DeFeedback Host uses.
 ---
 

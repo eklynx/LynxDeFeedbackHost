@@ -22,6 +22,7 @@ a web page or an Elgato Stream Deck. These pages explain what each part of the a
 | [Stream Deck](stream-deck.md) | Installing the plug-in, the key and dial actions, and what the key images mean. |
 | [Shutdown](shutdown.md) | Shutting the Mac down from the web page or a Stream Deck. |
 | [Updates](updates.md) | Update channels, checking, installing and reinstalling. |
+| [Example setup](example-setup.md) | One complete system, start to finish. |
 | [Troubleshooting](troubleshooting.md) | Every warning the app can show, what it means and how to fix it. |
 | [Advanced settings](advanced.md) | Settings you can change from Terminal with `defaults`. |
 | [Glossary](glossary.md) | The words this app uses. |

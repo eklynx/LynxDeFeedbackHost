@@ -1,6 +1,6 @@
 ---
 title: Advanced settings
-order: 11
+order: 12
 summary: Settings you can read and change from Terminal with the defaults command.
 ---
 
