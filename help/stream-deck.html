@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Deck · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="Stream Deck">
+<meta name="description" content="Installing the Stream Deck plug-in, its actions, and what each key image means.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="stream-deck"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html">First run and permissions</a></li><li><a href="main-window.html">The main window</a></li><li><a href="instances.html">Instances</a></li><li><a href="settings-general.html">Settings: General</a></li><li><a href="web-control.html">Web Control</a></li><li><a href="stream-deck.html" aria-current="page">Stream Deck</a></li><li><a href="shutdown.html">Shutdown</a></li><li><a href="updates.html">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="advanced.html">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>Stream Deck</h1>
+<p>DeFeedback Host comes with an <a href="https://www.elgato.com/us/en/s/explore-stream-deck">Elgato Stream Deck</a> plug-in. The
+<strong>web server must be on</strong> (<a href="web-control.html">Web Control</a>) for it to work.</p>
+<h2 id="installing" tabindex="-1">Installing</h2>
+<p>Open <strong>Settings › StreamDeck</strong> and press <strong>Install/Update Stream Deck Plugin</strong>. The Stream Deck app opens and installs the
+plug-in. The button is dimmed, with a note under it, if the Stream Deck app or the plug-in can’t be found.</p>
+<p>The same page shows whether the installed plug-in is out of date, newer than the one in this app, or incompatible.</p>
+<p><strong>Update the plugin automatically</strong> (on by default): when the app starts and it finds an older plug-in installed, it
+replaces it. This needs the Stream Deck app to be running and Elgato’s <code>streamdeck</code> command line tool
+(<code>npm install -g @elgato/cli</code>). If either is missing the app just warns you and you can use <strong>Install/Update Stream Deck
+Plugin</strong> instead.</p>
+<h2 id="connection-settings" tabindex="-1">Connection settings</h2>
+<p>These are shared by every action: change one and all of them change.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hostname</td>
+<td><code>localhost</code> if the Stream Deck is plugged into the Mac running the host, otherwise that Mac’s name or IP address.</td>
+</tr>
+<tr>
+<td>port</td>
+<td>The web server’s port (8787 by default).</td>
+</tr>
+<tr>
+<td>username, password</td>
+<td>Only if <strong>Require sign-in</strong> is on.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-actions" tabindex="-1">The actions</h2>
+<p>Each action has an <strong>InstanceName</strong> setting: the name of the <a href="instances.html">instance</a> it controls.</p>
+<h3 id="mute" tabindex="-1">Mute</h3>
+<p>Mutes or unmutes the instance.</p>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="images/unmuted.png" alt="Unmuted" loading="lazy"></td>
+<td>Unmuted</td>
+</tr>
+<tr>
+<td><img src="images/muted.png" alt="Muted" loading="lazy"></td>
+<td>Muted</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bypass" tabindex="-1">Bypass</h3>
+<p>Passes the instance’s input straight to its output.</p>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="images/active.png" alt="Active" loading="lazy"></td>
+<td>Active (plug-in processing)</td>
+</tr>
+<tr>
+<td><img src="images/bypassed.png" alt="Bypassed" loading="lazy"></td>
+<td>Bypassed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="strength" tabindex="-1">Strength</h3>
+<p>Sets the plug-in’s <strong>Strength</strong> to the value you choose for the key (the <strong>Strength</strong> setting).</p>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="images/strength-set.png" alt="Strength set" loading="lazy"></td>
+<td>The instance’s strength matches this key’s value</td>
+</tr>
+<tr>
+<td><img src="images/strength-unset.png" alt="Strength unset" loading="lazy"></td>
+<td>It doesn’t match</td>
+</tr>
+<tr>
+<td><img src="images/strength-bypassed-plugin.png" alt="Strength, plug-in bypassed" loading="lazy"></td>
+<td>The plug-in is bypassed</td>
+</tr>
+<tr>
+<td><img src="images/strength-invalid-value.png" alt="Invalid strength" loading="lazy"></td>
+<td>The value in this key’s settings isn’t valid</td>
+</tr>
+</tbody>
+</table>
+<p>On a Stream Deck with dials (such as the Stream Deck +) the Strength action is also a <strong>dial</strong>: turn it to change the
+strength smoothly.</p>
+<h3 id="shutdown" tabindex="-1">Shutdown</h3>
+<p>Shuts the Mac down. It is protected on purpose: see <a href="shutdown.html">Shutdown</a>.</p>
+<h2 id="when-a-key-shows-a-problem" tabindex="-1">When a key shows a problem</h2>
+<p>The key image changes to show what’s wrong.</p>
+<ul>
+<li>
+<p><strong>Can’t contact the host.</strong> Check that the app is running, the web server is on and reachable, and the hostname, port
+and sign-in match.</p>
+<p><img src="images/muted-disconnected.png" alt="Muted, disconnected" loading="lazy"> <img src="images/bypass-disconnected.png" alt="Bypass, disconnected" loading="lazy">
+<img src="images/strength-set-disconnected.png" alt="Strength set, disconnected" loading="lazy"> <img src="images/strength-unset-disconnected.png" alt="Strength unset, disconnected" loading="lazy"></p>
+</li>
+<li>
+<p><strong>The host is stopped.</strong> Press <strong>Run</strong> in the app (<a href="main-window.html">The main window</a>).</p>
+<p><img src="images/bypass-stopped.png" alt="Bypass, stopped" loading="lazy"> <img src="images/muted-stopped.png" alt="Mute, stopped" loading="lazy">
+<img src="images/strength-stopped-active.png" alt="Strength, stopped" loading="lazy"></p>
+</li>
+<li>
+<p><strong>Invalid instance name.</strong> The key’s <strong>InstanceName</strong> doesn’t match any instance. Names must match exactly; renaming an
+instance breaks keys that used the old name.</p>
+<p><img src="images/strength-invalid-instance.png" alt="Strength, invalid instance" loading="lazy"> <img src="images/unmuted-invalid-instance.png" alt="Unmuted, invalid instance" loading="lazy">
+<img src="images/bypass-invalid-instance.png" alt="Bypass, invalid instance" loading="lazy"></p>
+</li>
+</ul>
+
+<footer class="pager"><a href="web-control.html">‹ Web Control</a><a href="shutdown.html">Shutdown ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>

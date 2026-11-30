@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings: General · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="Settings: General">
+<meta name="description" content="Launch at login, restart after a crash, keeping the Mac awake, defaults for new instances.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="settings-general"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html">First run and permissions</a></li><li><a href="main-window.html">The main window</a></li><li><a href="instances.html">Instances</a></li><li><a href="settings-general.html" aria-current="page">Settings: General</a></li><li><a href="web-control.html">Web Control</a></li><li><a href="stream-deck.html">Stream Deck</a></li><li><a href="shutdown.html">Shutdown</a></li><li><a href="updates.html">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="advanced.html">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>Settings: General</h1>
+<p>Open <strong>Settings</strong> from the app menu (<strong>Settings…</strong>, ⌘,). The window has three tabs: <strong>General</strong>, <strong>Web Control</strong> and
+<strong>StreamDeck</strong>. This page covers General. The shutdown and update sections of General have their own pages:
+<a href="shutdown.html">Shutdown</a> and <a href="updates.html">Updates</a>.</p>
+<h2 id="app-auto-launch" tabindex="-1">App Auto-Launch</h2>
+<p>For a Mac that runs without anyone at it.</p>
+<ul>
+<li><strong>Launch at login</strong>: starts DeFeedback Host when you log in to the Mac.</li>
+<li><strong>Restart after a crash</strong>: if the app stops unexpectedly, macOS starts it again.</li>
+</ul>
+<p>Things to know:</p>
+<ul>
+<li>Both need approval under <strong>Login Items</strong> (<a href="first-run.html">First run and permissions</a>). If approval is pending, a
+warning with <strong>Open System Settings</strong> appears.</li>
+<li>If the app was started some other way (for example straight from Xcode or the Finder before the setting was on), a
+crash won’t restart that copy yet. A warning with <strong>Relaunch Now</strong> fixes that.</li>
+<li>Quitting the app yourself, logging out and shutting down never trigger a restart.</li>
+<li>If you <strong>move the app</strong> to another folder, turn both settings off and on again so macOS follows the new location.</li>
+</ul>
+<h2 id="permissions" tabindex="-1">Permissions</h2>
+<p>A list of every permission with its state and an <strong>Open System Settings</strong> button. See
+<a href="first-run.html">First run and permissions</a>.</p>
+<h2 id="application-state" tabindex="-1">Application State</h2>
+<ul>
+<li><strong>Auto-run host on application startup</strong>: start processing audio as soon as the app opens, with the devices and
+settings you last used. Without this, you press <strong>Run</strong> yourself.</li>
+<li><strong>Prevent sleep and screen saver</strong>: while the app is running, the Mac won’t go to sleep from being idle and the screen
+saver won’t start. It applies from the moment the app opens, whether or not the host is running.</li>
+</ul>
+<blockquote>
+<p><strong>What it can’t stop:</strong> a manual <strong>Sleep</strong>, closing the lid of a laptop, or a very low battery. macOS decides those, not
+the app.</p>
+</blockquote>
+<h2 id="new-instances" tabindex="-1">New Instances</h2>
+<ul>
+<li><strong>Start new instances muted</strong></li>
+<li><strong>Start new instances bypassed</strong></li>
+</ul>
+<p>New instances you add begin muted and/or bypassed. See <a href="instances.html">Instances</a>.</p>
+<h2 id="shutdown-and-updates" tabindex="-1">Shutdown and Updates</h2>
+<p>Further down the General tab: <a href="shutdown.html">Shutdown</a> and <a href="updates.html">Updates</a>.</p>
+
+<footer class="pager"><a href="instances.html">‹ Instances</a><a href="web-control.html">Web Control ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>

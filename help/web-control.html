@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Control · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="Web Control">
+<meta name="description" content="Controlling the host from a browser, signing in, and the security limits of the web page.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="web-control"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html">First run and permissions</a></li><li><a href="main-window.html">The main window</a></li><li><a href="instances.html">Instances</a></li><li><a href="settings-general.html">Settings: General</a></li><li><a href="web-control.html" aria-current="page">Web Control</a></li><li><a href="stream-deck.html">Stream Deck</a></li><li><a href="shutdown.html">Shutdown</a></li><li><a href="updates.html">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="advanced.html">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>Web Control</h1>
+<p>The app can serve a web page so you can run the host from a phone, tablet or laptop on the same network. It is also what
+the <a href="stream-deck.html">Stream Deck</a> talks to.</p>
+<blockquote>
+<p><strong>IMPORTANT: the web page is not secure.</strong> It uses plain HTTP, which is <strong>not encrypted</strong>, and a simple sign-in that a
+determined person on the same network could bypass. <strong>Do not use it on an open or untrusted network.</strong> Use a private
+network you control, such as a dedicated router for your audio rig.</p>
+</blockquote>
+<h2 id="turning-it-on" tabindex="-1">Turning it on</h2>
+<p>Open <strong>Settings › Web Control</strong>.</p>
+<ul>
+<li><strong>Enable web server</strong>: starts or stops the server.</li>
+<li><strong>Port</strong>: the port number it uses (8787 by default). Pick another if something else already uses it.</li>
+<li><strong>Require sign-in</strong>: when on, the page asks for a <strong>Username</strong> and <strong>Password</strong>. The password is stored in the Mac’s
+Keychain.</li>
+<li><strong>Allow unauthenticated from localhost (i.e. Stream Deck connections)</strong>: lets programs on the same Mac, such as the
+Stream Deck app, connect without signing in. Leave this on if your Stream Deck is plugged into this Mac and you turn on
+sign-in.</li>
+</ul>
+<p>The <strong>Status</strong> section shows the <strong>Address</strong> to type into a browser, how many devices are <strong>Connected</strong>, or that the
+server is <strong>Not running</strong>. Other devices can only connect if <strong>Local Network</strong> is allowed
+(<a href="first-run.html">First run and permissions</a>).</p>
+<h2 id="what-you-can-do-on-the-page" tabindex="-1">What you can do on the page</h2>
+<ul>
+<li>Run and stop the host; change the devices, sample rate and buffer size (while stopped).</li>
+<li>Add and remove instances, and set each one’s channels, mute and bypass.</li>
+<li>See warnings, DSP load, and underrun and peak counts.</li>
+<li>See whether an update is available. The page only reports it; install updates from the app (<a href="updates.html">Updates</a>).</li>
+<li>Use the <strong>Shutdown</strong> panel if the shutdown command is allowed (<a href="shutdown.html">Shutdown</a>).</li>
+</ul>
+<p>The same rules as the app apply: the devices, sample rates and buffer size can’t change while the host is running.</p>
+<h2 id="what-you-can%E2%80%99t-do-on-the-page" tabindex="-1">What you can’t do on the page</h2>
+<p>Change <strong>Settings</strong>. They are only available in the app on the Mac.</p>
+<p>If the page won’t load, see <a href="troubleshooting.html">Troubleshooting</a>.</p>
+
+<footer class="pager"><a href="settings-general.html">‹ Settings: General</a><a href="stream-deck.html">Stream Deck ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>

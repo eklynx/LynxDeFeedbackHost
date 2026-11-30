@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="Troubleshooting">
+<meta name="description" content="Every warning and banner the app shows, what it means and how to fix it.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="troubleshooting"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html">First run and permissions</a></li><li><a href="main-window.html">The main window</a></li><li><a href="instances.html">Instances</a></li><li><a href="settings-general.html">Settings: General</a></li><li><a href="web-control.html">Web Control</a></li><li><a href="stream-deck.html">Stream Deck</a></li><li><a href="shutdown.html">Shutdown</a></li><li><a href="updates.html">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li><li><a href="advanced.html">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>Troubleshooting</h1>
+<h2 id="warnings-in-the-app" tabindex="-1">Warnings in the app</h2>
+<p>Warnings show in the main window, in <strong>Settings › General</strong> and on the web page, and clear on their own once fixed.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microphone access is off, so DeFeedbackHost can’t route audio input through the plug-ins.</td>
+<td>macOS Microphone permission isn’t granted.</td>
+<td><strong>Open System Settings</strong> › Privacy &amp; Security › Microphone, turn on DeFeedbackHost.</td>
+</tr>
+<tr>
+<td>Local Network access is off, so other devices can’t reach the web control page.</td>
+<td>Local Network permission isn’t granted.</td>
+<td>System Settings › Privacy &amp; Security › Local Network.</td>
+</tr>
+<tr>
+<td>Launch permissions need approval, so launch at login and restart after a crash won’t work.</td>
+<td>A Login Items approval is pending.</td>
+<td>System Settings › General › Login Items &amp; Extensions, allow DeFeedbackHost.</td>
+</tr>
+<tr>
+<td>Automation access for System Events is off, so the shutdown command can’t shut this Mac down.</td>
+<td>Shutdown is allowed, test mode is off, and Automation isn’t granted.</td>
+<td>System Settings › Privacy &amp; Security › Automation, or turn on test mode.</td>
+</tr>
+<tr>
+<td>This copy was started outside the system’s launch service, so a crash won’t restart it yet.</td>
+<td>The app wasn’t started by macOS’s launch service.</td>
+<td>Press <strong>Relaunch Now</strong>.</td>
+</tr>
+<tr>
+<td>Test mode is on: shutdown commands are accepted but the Mac stays up.</td>
+<td>Information, not an error.</td>
+<td>Turn test mode off in Settings › General › Shutdown when you’re ready.</td>
+</tr>
+<tr>
+<td>The phrase can’t be empty. The last saved phrase is still in use.</td>
+<td>You cleared the shutdown phrase.</td>
+<td>Type a phrase.</td>
+</tr>
+<tr>
+<td>Version X is available.</td>
+<td>An update exists.</td>
+<td>See <a href="updates.html">Updates</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>If you denied a permission earlier, macOS won’t ask again; use the System Settings link. See
+<a href="first-run.html">First run and permissions</a>.</p>
+<h2 id="audio" tabindex="-1">Audio</h2>
+<p><strong>The host won’t run.</strong> The input and output devices must use the same sample rate. Set both pickers to the same rate
+(<a href="main-window.html">The main window</a>).</p>
+<p><strong>Can’t change a device, rate or buffer size.</strong> They are locked while the host is running. Press <strong>Stop</strong> first.</p>
+<p><strong>Crackling, dropouts or a high DSP load.</strong> Raise the <strong>Buffer</strong> size, turn on <strong>Multi-core parallel rendering</strong>, or use
+fewer instances. Close other heavy programs on the Mac.</p>
+<p><strong>“Channel N isn’t available on the currently selected device”.</strong> The instance’s channel doesn’t exist on the device you
+picked. Choose a different channel or device (<a href="instances.html">Instances</a>).</p>
+<p><strong>“No Instances” and a message that the plug-in isn’t installed.</strong> Install the Alpha Labs De-Feedback Audio Unit
+(<a href="welcome.html">Welcome</a>).</p>
+<h2 id="the-web-page" tabindex="-1">The web page</h2>
+<p><strong>It won’t load.</strong> Check that <strong>Enable web server</strong> is on, you used the <strong>Address</strong> from Settings › Web Control, and
+<strong>Local Network</strong> is allowed. Both devices must be on the same network.</p>
+<p><strong>It asks me to sign in.</strong> <strong>Require sign-in</strong> is on: use the username and password from Settings › Web Control.</p>
+<h2 id="stream-deck" tabindex="-1">Stream Deck</h2>
+<p>Key images that show a problem are explained in <a href="stream-deck.html">Stream Deck</a>: can’t contact the host, host stopped, and
+invalid instance name.</p>
+<p><strong>The plug-in is out of date and won’t update by itself.</strong> The automatic update needs the Stream Deck app running and
+Elgato’s <code>streamdeck</code> tool. Use <strong>Install/Update Stream Deck Plugin</strong> in Settings › StreamDeck.</p>
+<h2 id="shutdown" tabindex="-1">Shutdown</h2>
+<p><strong>The Mac didn’t shut down.</strong> Is <strong>Test mode</strong> on? Is the <strong>Automation</strong> permission allowed? Did you type the phrase
+exactly, with the right capitals? See <a href="shutdown.html">Shutdown</a>.</p>
+<h2 id="updates" tabindex="-1">Updates</h2>
+<p><strong>It says I’m up to date after I changed channel.</strong> Use <strong>Reinstall Latest</strong> (<a href="updates.html">Updates</a>).</p>
+<h2 id="still-stuck%3F" tabindex="-1">Still stuck?</h2>
+<p>Report it at <a href="https://github.com/eklynx/LynxDeFeedbackHost/issues">github.com/eklynx/LynxDeFeedbackHost/issues</a>. Say what
+you did, what you expected and what happened, and your macOS and app versions (<strong>About DeFeedback Host</strong>).</p>
+
+<footer class="pager"><a href="example-setup.html">‹ Example setup</a><a href="advanced.html">Advanced settings ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>

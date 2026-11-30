@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="Updates">
+<meta name="description" content="Update channels, checking for updates, installing, and reinstalling the newest build of a channel.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="updates"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html">First run and permissions</a></li><li><a href="main-window.html">The main window</a></li><li><a href="instances.html">Instances</a></li><li><a href="settings-general.html">Settings: General</a></li><li><a href="web-control.html">Web Control</a></li><li><a href="stream-deck.html">Stream Deck</a></li><li><a href="shutdown.html">Shutdown</a></li><li><a href="updates.html" aria-current="page">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="advanced.html">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>Updates</h1>
+<p>Updates are in <strong>Settings › General › Updates</strong>. Nothing is ever downloaded or installed until <strong>you</strong> choose to.
+Updates are delivered with <a href="https://sparkle-project.org">Sparkle</a>.</p>
+<h2 id="checking" tabindex="-1">Checking</h2>
+<ul>
+<li><strong>Check for updates automatically</strong>: off by default. When on, the app checks at launch and then on the schedule below.</li>
+<li><strong>Check</strong>: how often: every hour, 6 hours, day or week.</li>
+<li><strong>Check Now</strong>: checks immediately. You can also use <strong>Check for Updates…</strong> in the app menu.</li>
+</ul>
+<p>When a newer version exists, the app says so in the main window, in Settings and on the web page, with a link to that
+release’s notes on GitHub (<strong>Release notes</strong>). The web page only reports it; installing is done in the app.</p>
+<h2 id="installing" tabindex="-1">Installing</h2>
+<p>Press <strong>Update Now</strong> (or <strong>Update Now…</strong> in the app menu). Sparkle downloads the update, verifies it and installs it.</p>
+<h2 id="channels" tabindex="-1">Channels</h2>
+<p>The <strong>Channel</strong> picker chooses which builds you are offered.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>You get</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Release</strong> (default)</td>
+<td>Fully tested versions.</td>
+<td>Everyday use, live shows.</td>
+</tr>
+<tr>
+<td><strong>Pre-release</strong></td>
+<td>Releases plus beta builds with new features and fixes that aren’t fully tested.</td>
+<td>Trying what’s coming.</td>
+</tr>
+<tr>
+<td><strong>Nightly</strong></td>
+<td>Everything, including a build most nights when the code changed. Only the newest seven are kept.</td>
+<td>Testing work in progress. Not for live use.</td>
+</tr>
+</tbody>
+</table>
+<p>Changing the channel clears the update the app knew about and checks again right away.</p>
+<h2 id="reinstall-latest" tabindex="-1">Reinstall Latest</h2>
+<p><strong>Reinstall Latest</strong> installs the newest build <strong>on the chosen channel</strong>, even if it is older than what you have now or
+the same. It works even when automatic checking is off.</p>
+<p>Use it to:</p>
+<ul>
+<li>move from a nightly back to the latest pre-release or release after you change the channel (the app would otherwise say
+you’re up to date, because nightly builds are numbered by date and are “newer”),</li>
+<li>repair an install.</li>
+</ul>
+<h2 id="version-numbers" tabindex="-1">Version numbers</h2>
+<ul>
+<li>Version numbers: a nightly looks like <code>0.3.0-20261129182356.5ccacde</code> (version, build time, short code hash). See the
+<a href="glossary.html">Glossary</a>.</li>
+</ul>
+
+<footer class="pager"><a href="shutdown.html">‹ Shutdown</a><a href="example-setup.html">Example setup ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instances · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="Instances">
+<meta name="description" content="Adding and removing plug-in instances, naming them, choosing channels, mute and bypass.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="instances"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html">First run and permissions</a></li><li><a href="main-window.html">The main window</a></li><li><a href="instances.html" aria-current="page">Instances</a></li><li><a href="settings-general.html">Settings: General</a></li><li><a href="web-control.html">Web Control</a></li><li><a href="stream-deck.html">Stream Deck</a></li><li><a href="shutdown.html">Shutdown</a></li><li><a href="updates.html">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="advanced.html">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>Instances</h1>
+<p>An <strong>instance</strong> is one copy of the De-Feedback plug-in processing one input channel to one output channel. Run one per
+microphone.</p>
+<h2 id="adding-and-removing" tabindex="-1">Adding and removing</h2>
+<p>Use the <strong>+</strong> and <strong>−</strong> buttons to add or remove an instance. You can do this at any time, even while the host is
+running. Removing asks you to confirm (“Settings will not be saved”): the instance’s settings are not kept.</p>
+<p>With more than one instance, the chooser shows “Instance N of M” with skip buttons and numbered dots to move between them.
+With none, the window says <strong>No Instances: press + to add a new plug-in instance</strong>.</p>
+<h2 id="what-each-instance-has" tabindex="-1">What each instance has</h2>
+<ul>
+<li><strong>Name</strong>: used by the web page and the Stream Deck to find the instance. Names must be unique and have a length limit.
+Rename one and any Stream Deck key using the old name shows “invalid instance” until you update it
+(<a href="stream-deck.html">Stream Deck</a>).</li>
+<li><strong>Input channel</strong> and <strong>Output channel</strong>: which device channel the instance reads and writes. You can change them live.</li>
+<li><strong>Mute</strong>: silences the instance’s output.</li>
+<li><strong>Bypass</strong>: passes the input straight to the output, skipping the plug-in.</li>
+<li>The plug-in’s own controls, shown inside the window.</li>
+</ul>
+<h2 id="defaults-for-new-instances" tabindex="-1">Defaults for new instances</h2>
+<p>In <strong>Settings › General › New Instances</strong>, turn on <strong>Start new instances muted</strong> and <strong>Start new instances bypassed</strong> so
+that anything you add begins safe, with nothing live until you say so. See <a href="settings-general.html">Settings: General</a>.</p>
+<h2 id="%E2%80%9Cstereo-buses%E2%80%9D" tabindex="-1">“Stereo buses”</h2>
+<p>Each instance reads <strong>one</strong> input channel and writes <strong>one</strong> output channel. If you see <strong>Stereo buses</strong> beside Mute
+and Bypass, the plug-in would not accept a mono signal, so the app feeds it the same sound on both of its channels.
+That is normal; it does not change which device channels you choose. For a stereo source, use two instances, one per side.</p>
+
+<footer class="pager"><a href="main-window.html">‹ The main window</a><a href="settings-general.html">Settings: General ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced settings · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="Advanced settings">
+<meta name="description" content="Settings you can read and change from Terminal with the defaults command.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="advanced"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html">First run and permissions</a></li><li><a href="main-window.html">The main window</a></li><li><a href="instances.html">Instances</a></li><li><a href="settings-general.html">Settings: General</a></li><li><a href="web-control.html">Web Control</a></li><li><a href="stream-deck.html">Stream Deck</a></li><li><a href="shutdown.html">Shutdown</a></li><li><a href="updates.html">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="advanced.html" aria-current="page">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>Advanced settings</h1>
+<p>Most settings can also be read and changed from Terminal, for example to set up a Mac you reach over SSH. They are stored
+in the app’s defaults domain, <code>com.eklynx.sound.DeFeedbackHost</code>.</p>
+<pre><code>defaults read   com.eklynx.sound.DeFeedbackHost Host.bufferSize
+defaults write  com.eklynx.sound.DeFeedbackHost Host.autoRunOnStartup -bool true
+defaults delete com.eklynx.sound.DeFeedbackHost Host.autoRunOnStartup
+</code></pre>
+<blockquote>
+<p>Never run <code>defaults delete com.eklynx.sound.DeFeedbackHost</code> with no key: that erases <strong>all</strong> of the app’s settings.</p>
+</blockquote>
+<h2 id="host-settings" tabindex="-1">Host settings</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Host.autoRunOnStartup</code></td>
+<td>yes/no</td>
+<td>no</td>
+<td><strong>Auto-run host on application startup</strong>.</td>
+</tr>
+<tr>
+<td><code>Host.preventSleep</code></td>
+<td>yes/no</td>
+<td>no</td>
+<td><strong>Prevent sleep and screen saver</strong>.</td>
+</tr>
+<tr>
+<td><code>Host.newInstancesStartMuted</code></td>
+<td>yes/no</td>
+<td>no</td>
+<td><strong>Start new instances muted</strong>.</td>
+</tr>
+<tr>
+<td><code>Host.newInstancesStartBypassed</code></td>
+<td>yes/no</td>
+<td>no</td>
+<td><strong>Start new instances bypassed</strong>.</td>
+</tr>
+<tr>
+<td><code>Host.parallelRendering</code></td>
+<td>yes/no</td>
+<td>no</td>
+<td><strong>Multi-core parallel rendering</strong>. Held back while the host runs.</td>
+</tr>
+<tr>
+<td><code>Host.bufferSize</code></td>
+<td>number</td>
+<td>app default</td>
+<td><strong>Buffer</strong> size. Must be a size the app offers; held back while the host runs.</td>
+</tr>
+<tr>
+<td><code>Host.shutdownEnabled</code></td>
+<td>yes/no</td>
+<td>no</td>
+<td><strong>Allow the shutdown command</strong>.</td>
+</tr>
+<tr>
+<td><code>Host.shutdownTestMode</code></td>
+<td>yes/no</td>
+<td>no</td>
+<td><strong>Test mode (don’t really shut down)</strong>.</td>
+</tr>
+<tr>
+<td><code>Host.shutdownPhrase</code></td>
+<td>text</td>
+<td><code>shutdown now</code></td>
+<td><strong>Shutdown phrase</strong>.</td>
+</tr>
+<tr>
+<td><code>Host.streamDeckAutoUpdate</code></td>
+<td>yes/no</td>
+<td>yes</td>
+<td><strong>Update the plugin automatically</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>These take effect straight away in a running app.</p>
+<h2 id="update-settings" tabindex="-1">Update settings</h2>
+<p>Quit the app before changing these; they apply when it next starts.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Updates.enabled</code></td>
+<td>yes/no</td>
+<td>no</td>
+<td><strong>Check for updates automatically</strong>.</td>
+</tr>
+<tr>
+<td><code>Updates.checkInterval</code></td>
+<td>seconds</td>
+<td>86400</td>
+<td><strong>Check</strong>: one of 3600, 21600, 86400 or 604800.</td>
+</tr>
+<tr>
+<td><code>Updates.channel</code></td>
+<td>text</td>
+<td><code>release</code></td>
+<td><strong>Channel</strong>: <code>release</code>, <code>prerelease</code> or <code>nightly</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The complete list, including settings used for testing, is in the project’s
+<a href="https://github.com/eklynx/LynxDeFeedbackHost/blob/main/docs/debug-settings.md">debug settings reference</a>.</p>
+
+<footer class="pager"><a href="troubleshooting.html">‹ Troubleshooting</a><a href="glossary.html">Glossary ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>

@@ -1,4 +1,5 @@
-# Update feed
+# Published site
 
-This branch only serves `appcast.xml` (the Sparkle update feed) through GitHub Pages.
-It is written by `scripts/publish-update.sh` on `main`; do not edit it by hand.
+This branch is served through GitHub Pages. It holds `appcast.xml` (the Sparkle update feed, written by `scripts/publish-update.sh`) and `help/` (the help website, written by `.github/workflows/help.yml`).
+Do not edit it by hand.
+

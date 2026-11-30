@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First run and permissions · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="First run and permissions">
+<meta name="description" content="The four permissions DeFeedback Host uses, why, and where to grant them.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="first-run"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html" aria-current="page">First run and permissions</a></li><li><a href="main-window.html">The main window</a></li><li><a href="instances.html">Instances</a></li><li><a href="settings-general.html">Settings: General</a></li><li><a href="web-control.html">Web Control</a></li><li><a href="stream-deck.html">Stream Deck</a></li><li><a href="shutdown.html">Shutdown</a></li><li><a href="updates.html">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="advanced.html">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>First run and permissions</h1>
+<p>When the app starts it asks macOS for what it needs, so the prompts come up at the start and not in the middle of a
+show. Anything that is not allowed shows a warning in the main window, in <strong>Settings › General › Permissions</strong>, and on
+the web page. The warning goes away by itself once you allow it.</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Why the app needs it</th>
+<th>Where to grant it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microphone</strong></td>
+<td>To route the audio input through the plug-ins.</td>
+<td>System Settings › Privacy &amp; Security › Microphone</td>
+</tr>
+<tr>
+<td><strong>Local Network</strong></td>
+<td>So other devices can reach the web control page.</td>
+<td>System Settings › Privacy &amp; Security › Local Network</td>
+</tr>
+<tr>
+<td><strong>Login Items</strong></td>
+<td>So the app can launch at login and restart after a crash. Only needed when <strong>Launch at login</strong> or <strong>Restart after a crash</strong> is on.</td>
+<td>System Settings › General › Login Items &amp; Extensions</td>
+</tr>
+<tr>
+<td><strong>Automation (System Events)</strong></td>
+<td>Only for the <a href="shutdown.html">shutdown command</a>. Only asked for while the shutdown command is allowed.</td>
+<td>System Settings › Privacy &amp; Security › Automation</td>
+</tr>
+</tbody>
+</table>
+<p>Each warning has an <strong>Open System Settings</strong> button that takes you to the right page.</p>
+<h2 id="if-you-said-no" tabindex="-1">If you said No</h2>
+<p>macOS asks only <strong>once</strong> per permission. If you denied one, the app can’t ask again. Open the System Settings page in the
+table above and switch it on for DeFeedbackHost. When you return to the app it notices and clears the warning.</p>
+<h2 id="what-happens-without-each-one" tabindex="-1">What happens without each one</h2>
+<ul>
+<li>No <strong>Microphone</strong>: the input can’t be routed through the plug-ins.</li>
+<li>No <strong>Local Network</strong>: the web page and the Stream Deck can’t reach the app from other devices.</li>
+<li>No <strong>Login Items</strong> approval: launch at login and restart after a crash won’t work.</li>
+<li>No <strong>Automation</strong>: the shutdown command can’t shut the Mac down. Turn on test mode to check everything else first.</li>
+</ul>
+<p>See also <a href="troubleshooting.html">Troubleshooting</a>.</p>
+
+<footer class="pager"><a href="welcome.html">‹ Welcome</a><a href="main-window.html">The main window ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>

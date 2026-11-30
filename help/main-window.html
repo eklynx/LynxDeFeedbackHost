@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The main window · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="The main window">
+<meta name="description" content="Choosing audio devices, sample rate and buffer size, and starting and stopping the host.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="main-window"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html">First run and permissions</a></li><li><a href="main-window.html" aria-current="page">The main window</a></li><li><a href="instances.html">Instances</a></li><li><a href="settings-general.html">Settings: General</a></li><li><a href="web-control.html">Web Control</a></li><li><a href="stream-deck.html">Stream Deck</a></li><li><a href="shutdown.html">Shutdown</a></li><li><a href="updates.html">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="advanced.html">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>The main window</h1>
+<p>The bar across the top of the main window sets up the audio. Below it are your <a href="instances.html">instances</a>.</p>
+<h2 id="devices-and-rates" tabindex="-1">Devices and rates</h2>
+<ul>
+<li><strong>Input</strong> and <strong>Output</strong> pickers choose the audio devices. Each shows how many channels the device has. Choose
+<strong>None</strong> for no device in that direction.</li>
+<li>A <strong>sample rate</strong> picker for each direction sets the rate. A readout shows the rate in use.</li>
+<li><strong>Buffer</strong> sets the buffer size. A small buffer means less delay but a harder-working Mac; a large one is safer but
+slower.</li>
+<li><strong>Multi-core parallel rendering</strong> lets several instances process on different CPU cores. It helps when you run many
+instances.</li>
+</ul>
+<blockquote>
+<p><strong>The input and output must run at the same sample rate.</strong> If they differ, the host can’t run until you make them match.</p>
+</blockquote>
+<h2 id="run-and-stop" tabindex="-1">Run and Stop</h2>
+<p>Press <strong>Run</strong> to start processing audio and <strong>Stop</strong> to stop. While the host is running the devices, sample rates,
+buffer size and parallel rendering are <strong>locked</strong>; stop the host to change them. Instances, and their channels, can be
+changed at any time, even while running.</p>
+<p>To have the host start by itself when the app opens, turn on <strong>Auto-run host on application startup</strong>
+(<a href="settings-general.html">Settings: General</a>).</p>
+<h2 id="dsp-load" tabindex="-1">DSP load</h2>
+<p>The <strong>load</strong> readout shows how busy the processor is with audio. Hover it for details. If it stays high, raise the buffer
+size, turn on <strong>Multi-core parallel rendering</strong>, or run fewer instances. See <a href="troubleshooting.html">Troubleshooting</a> if
+audio crackles.</p>
+<h2 id="banners" tabindex="-1">Banners</h2>
+<p>Messages appear at the top of the window: a missing permission, an available update, an out-of-date Stream Deck plug-in,
+or an audio engine error. Most have a button (<strong>Open System Settings</strong>, <strong>Open Settings</strong>, <strong>Update Now</strong>) and
+<strong>Dismiss</strong> hides the message. Each one is explained in <a href="troubleshooting.html">Troubleshooting</a>.</p>
+
+<footer class="pager"><a href="first-run.html">‹ First run and permissions</a><a href="instances.html">Instances ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>

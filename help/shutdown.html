@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shutdown · DeFeedback Host Help</title>
+<meta name="AppleTitle" content="Shutdown">
+<meta name="description" content="Shutting the Mac down from the web page or a Stream Deck, and the safeguards that prevent accidents.">
+<meta name="robots" content="anchors">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a name="shutdown"></a>
+<nav aria-label="Help topics"><ul><li><a href="index.html">DeFeedback Host Help</a></li><li><a href="welcome.html">Welcome</a></li><li><a href="first-run.html">First run and permissions</a></li><li><a href="main-window.html">The main window</a></li><li><a href="instances.html">Instances</a></li><li><a href="settings-general.html">Settings: General</a></li><li><a href="web-control.html">Web Control</a></li><li><a href="stream-deck.html">Stream Deck</a></li><li><a href="shutdown.html" aria-current="page">Shutdown</a></li><li><a href="updates.html">Updates</a></li><li><a href="example-setup.html">Example setup</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="advanced.html">Advanced settings</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<main>
+<h1>Shutdown</h1>
+<p>For a headless Mac you can’t reach easily, DeFeedback Host can shut the Mac down from the web page or from a Stream Deck
+key. Because that is hard to undo, it is <strong>off by default</strong> and has safeguards.</p>
+<h2 id="turning-it-on" tabindex="-1">Turning it on</h2>
+<p>In <strong>Settings › General › Shutdown</strong>:</p>
+<ul>
+<li><strong>Allow the shutdown command</strong>: until this is on, shutdown requests are refused.</li>
+<li><strong>Test mode (don’t really shut down)</strong>: every check and every step works exactly as normal, but the Mac stays up. Use
+it to practise and to check your setup. A note on the page and keys says that test mode is on.</li>
+<li><strong>Shutdown phrase</strong>: the words that must accompany a shutdown. The default is <code>shutdown now</code>. It is <strong>case-sensitive</strong>
+and must match exactly, spaces included. It can’t be empty.</li>
+</ul>
+<blockquote>
+<p>The phrase is a guard against accidents, <strong>not a password</strong>. It is shown on the web page so you can see what to type.
+Anyone who can reach the web page can read it, so don’t rely on it to keep strangers out. Use the sign-in and a private
+network for that (<a href="web-control.html">Web Control</a>).</p>
+</blockquote>
+<h2 id="from-the-web-page" tabindex="-1">From the web page</h2>
+<p>The <strong>Shutdown</strong> panel (only shown while shutdown is allowed) asks you to type the phrase before it will act.</p>
+<h2 id="from-a-stream-deck" tabindex="-1">From a Stream Deck</h2>
+<p>Hold the <strong>Shutdown</strong> key and tap the red <strong>magic key</strong> several times in a row. The magic key moves, so a stray press
+won’t do it.</p>
+<h2 id="the-automation-permission" tabindex="-1">The Automation permission</h2>
+<p>Shutting down uses macOS’s System Events, which needs the <strong>Automation</strong> permission. The app asks for it as soon as
+shutdown is allowed and test mode is off. If you said No, grant it under
+<strong>System Settings › Privacy &amp; Security › Automation</strong> (<a href="first-run.html">First run and permissions</a>). Until then a warning
+shows and the Mac won’t shut down.</p>
+<h2 id="tip" tabindex="-1">Tip</h2>
+<p>Switch on <strong>Test mode</strong> first, try it from the web page and the Stream Deck, and only turn test mode off when you’re sure.</p>
+
+<footer class="pager"><a href="stream-deck.html">‹ Stream Deck</a><a href="updates.html">Updates ›</a></footer>
+<p class="site">DeFeedback Host Help · <a href="https://github.com/eklynx/LynxDeFeedbackHost">Project on GitHub</a></p>
+</main>
+</body>
+</html>
