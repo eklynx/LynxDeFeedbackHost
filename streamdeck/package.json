@@ -14,7 +14,7 @@
         "@rollup/plugin-terser": "^1.0.2",
         "@tsconfig/node20": "^20.1.11",
         "@types/node": "~26.6.11",
-        "rollup": "^4.68.8",
+        "rollup": "^4.68.9",
         "typescript": "^7.0.2"
     },
     "dependencies": {
