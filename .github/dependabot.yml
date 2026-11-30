@@ -18,6 +18,14 @@ updates:
       npm:
         update-types: [minor, patch]
 
+  - package-ecosystem: npm
+    directory: /help
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        update-types: [minor, patch]
+
   # Swift packages of the Xcode project (Sparkle). A Sparkle update changes what the release signs
   # (its nested code), so run the Release workflow as a dry run before merging one.
   - package-ecosystem: swift

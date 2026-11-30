@@ -673,3 +673,12 @@ Built in parallel against the Phase 0 contract (#31 system, #30 API, #32 web pag
 - **Rule:** a nightly's X.Y.Z is the latest release + patch 1, or the highest pre-release X.Y.Z when that is higher. A pre-release at or below the latest release is ignored, so releasing `v0.3.0` puts nightlies on `0.3.1`.
 - **Decisions not in the request:** `base_tag` stays the latest release tag (nothing reads it but tests); a nightly shares its marketing version, and so its plugin version line `0.3.0.N`, with the beta.
 - **Not verified:** a real nightly on live GitHub; the next one after merge should be `0.3.0-...`.
+
+# Help documentation (#4)
+
+- **What:** a user guide of 13 pages (`help/src/*.md`) built once into two outputs: an Apple Help Book inside the app (Help › DeFeedback Host Help, with search through the Help menu) and a website at `https://eklynx.github.io/LynxDeFeedbackHost/help/`. Spec: `docs/help-spec.md`; contract: `DeFeedbackHost/Help/HelpOpening.swift`.
+- **Decisions not in the request:** Markdown through `markdown-it` (one small Node build, `help/build.mjs`) rather than hand-written HTML; a page's anchor is its file name, so the website fallback URL is derivable from the anchor; the website publishes on every push to `main` that changes `help/`, in its own concurrency group (so it can't displace a queued nightly) and only replaces `help/` on gh-pages; Debug builds have no Help Book, so the menu opens the website there; the Help Book is built in an install-only phase before "Create DMG" so it is signed with the app; `verify-release.sh` refuses a release without it.
+- **Kept honest:** `HelpDocsTests` fails if a control label or warning the help explains is renamed in the app (lists in the test), or a link or image breaks; the `help-build` CI job builds both outputs.
+- **Fixed on the way:** README said the Stream Deck had three actions and the dial was future; the permissions spec said "Web Host" for the "Web Control" tab.
+- **Not in this change:** screenshots (a follow-up issue lists the shots needed), per-section "?" buttons that open a page, other languages.
+- **Not verified:** Help Viewer rendering and search on a real Mac, and the first publish to gh-pages. Both are checked by hand after merge (steps on #4). An unsigned local archive did place the Help Book and its search index in the app.

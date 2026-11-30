@@ -6,7 +6,7 @@
 # Verifies: the DMG is notarized and stapled, Gatekeeper accepts it, and the app inside carries the
 # expected CFBundleShortVersionString and CFBundleVersion (a wrong number would break update order), and the
 # packed Stream Deck plugin carries the expected manifest version (otherwise the app can't tell an installed
-# plugin is older; issue #64), and the signed app carries the Apple Events and audio-input entitlements.
+# plugin is older; issue #64), the app contains the Help Book with its search index (issue #4), and the signed app carries the Apple Events and audio-input entitlements.
 set -eu
 
 USAGE="usage: verify-release.sh <dmg> <version> <build> <plugin version>"
@@ -40,6 +40,8 @@ PLUGIN_ZIP="${APP}/Contents/Resources/com.eklynx.sound.defeedback.streamDeckPlug
 GOT_PLUGIN="$(unzip -p "${PLUGIN_ZIP}" 'com.eklynx.sound.defeedback.sdPlugin/manifest.json' \
     | plutil -extract Version raw -o - -)"
 [ "${GOT_PLUGIN}" = "${PLUGIN_VERSION}" ] || { echo "error: plugin version ${GOT_PLUGIN}, expected ${PLUGIN_VERSION}" >&2; exit 1; }
+HELP_INDEX="${APP}/Contents/Resources/DeFeedbackHost.help/Contents/Resources/en.lproj/search.helpindex"
+[ -s "${HELP_INDEX}" ] || { echo "error: no Help Book (with its search index) in ${APP}" >&2; exit 1; }
 codesign --verify --deep --strict --verbose=2 "${APP}"
 
 # The signed app must carry the entitlements it can't work without. CI builds unsigned and the DMG step signs, so a

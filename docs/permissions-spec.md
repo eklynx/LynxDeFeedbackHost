@@ -38,7 +38,7 @@ and the `status` event, with the "update available" notice and permission proble
 1. **Fresh permissions**: `tccutil reset Microphone com.eklynx.sound.DeFeedbackHost`, then
    `tccutil reset All com.eklynx.sound.DeFeedbackHost` for Local Network. Launch. Both the
    Microphone and the Local Network prompts appear at launch, and neither appears when opening
-   Settings › Web Host.
+   Settings › Web Control.
 2. **Deny each**: the main window shows a banner row with **Open System Settings**, Settings ›
    General › Permissions shows "Not allowed", and the web page shows a warning.
 3. **Grant while running**: allow it in System Settings and switch back to the app. The banner,

@@ -120,6 +120,6 @@ struct StaticChecksTests {
     @Test("S8: minor and patch updates are grouped, so each ecosystem sends one PR")
     func dependabotGroups() throws {
         let text = try read(".github/dependabot.yml")
-        #expect(text.components(separatedBy: "update-types: [minor, patch]").count - 1 == 3)
+        #expect(text.components(separatedBy: "update-types: [minor, patch]").count - 1 == 4)  // actions, npm /streamdeck, npm /help, swift
     }
 }
