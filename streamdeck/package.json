@@ -7,17 +7,17 @@
     },
     "type": "module",
     "devDependencies": {
-        "@elgato/cli": "^1.10.5",
+        "@elgato/cli": "^1.10.6",
         "@elgato/utils": "^0.7.0",
         "@rollup/plugin-commonjs": "^29.0.3",
         "@rollup/plugin-node-resolve": "^16.0.3",
         "@rollup/plugin-terser": "^1.0.2",
         "@tsconfig/node20": "^20.1.11",
         "@types/node": "~26.6.11",
-        "rollup": "^4.68.8",
+        "rollup": "^4.69.3",
         "typescript": "^7.0.2"
     },
     "dependencies": {
-        "@elgato/streamdeck": "^3.0.6"
+        "@elgato/streamdeck": "^3.0.7"
     }
 }
